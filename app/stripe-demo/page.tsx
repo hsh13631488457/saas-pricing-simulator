@@ -94,6 +94,20 @@ export default function StripeDemoPage() {
   const paymentElRef = useRef<any>(null);
   const expressElRef = useRef<any>(null);
   const actionsRef = useRef<any>(null);
+  const elementsRef = useRef<any>(null);
+  // "checkout" = Checkout Sessions SDK（cs_...）；"intent" = stripe.elements() + confirmPayment/Setup
+  const flowRef = useRef<"checkout" | "intent" | null>(null);
+  // intent 模式下记录是 payment 还是 setup，决定 confirm 走哪条
+  const intentKindRef = useRef<"payment" | "setup" | null>(null);
+
+  /** 按前缀判定密钥类型 */
+  const detectSecretKind = (s: string): "checkout" | "payment" | "setup" | "unknown" => {
+    const v = s.trim();
+    if (v.startsWith("cs_")) return "checkout";
+    if (v.startsWith("pi_")) return "payment";
+    if (v.startsWith("seti_")) return "setup";
+    return "unknown";
+  };
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) =>
     setF((prev) => ({ ...prev, [k]: v }));
@@ -289,9 +303,15 @@ export default function StripeDemoPage() {
       setBusy("mount");
       // 每次挂载都清掉旧实例，确保用当前的 clientSecret / publishableKey
       try { paymentElRef.current?.destroy(); } catch {}
+      try { expressElRef.current?.destroy?.(); } catch {}
+      try { expressElRef.current?.unmount?.(); } catch {}
       paymentElRef.current = null;
+      expressElRef.current = null;
       actionsRef.current = null;
       checkoutRef.current = null;
+      elementsRef.current = null;
+      flowRef.current = null;
+      intentKindRef.current = null;
 
       // 1) 取得 client_secret
       //    - 天枢模式：必须已经通过「天枢下单」拿到，不再自行建单
@@ -314,8 +334,7 @@ export default function StripeDemoPage() {
         ? clientSecret
         : (clientSecret || checkoutRef.current?.clientSecret);
 
-      // 2) 初始化 Stripe.js（Publishable Key 来自页面或天枢）
-      //    每次挂载都重新创建，避免换 key（如切到天枢回填的 key）后仍用旧实例
+      // 2) 初始化 Stripe.js
       const pk = f.publishableKey.trim();
       if (!pk) {
         pushLog("error", "Publishable Key 必填（天枢模式下单时会自动回填）");
@@ -325,80 +344,145 @@ export default function StripeDemoPage() {
       stripeRef.current = window.Stripe(pk);
       pushLog("info", `Stripe(publishableKey) 已初始化 · ${pk.slice(0, 12)}…`);
 
-      // 3) 初始化 Checkout Elements SDK
-      pushLog("info", "stripe.initCheckoutElementsSdk({ clientSecret })");
+      // 3) 按密钥前缀分流
+      //    cs_...   → Checkout Sessions SDK（一次性+已有订阅会话）
+      //    pi_...   → stripe.elements() + Payment Element → confirmPayment
+      //    seti_... → stripe.elements() + Payment Element → confirmSetup（订阅建卡）
+      const kind = detectSecretKind(secretForInit);
+      pushLog("info", `检测到 clientSecret 类型 = ${kind} · 前缀 ${secretForInit.slice(0, 5)}…`);
 
-      checkoutRef.current = stripeRef.current.initCheckoutElementsSdk({
-        clientSecret: secretForInit,
-      });
-
-      checkoutRef.current.on("change", (session: any) => {
-        const label = session?.total?.total?.amount ?? "";
-        setTotalLabel(label);
-        setCanConfirm(!!session?.canConfirm);
-        pushLog("info", `event: change — total=${label || "?"} canConfirm=${!!session?.canConfirm}`);
-      });
-
-      // 4) 先载入 actions（Express Checkout 的 confirm 回调需要它）
-      const loaded = await checkoutRef.current.loadActions();
-      if (loaded?.type === "error") {
-        pushLog("error", "loadActions 失败", loaded.error);
+      if (kind === "unknown") {
+        pushLog("error", `无法识别的 clientSecret 前缀：${secretForInit.slice(0, 8)}… · 需 cs_ / pi_ / seti_ 之一`);
         setBusy(null);
         return;
       }
-      actionsRef.current = loaded.actions ?? loaded;
-      pushLog("info", "checkout.loadActions() 完成");
 
-      // 5) 挂载 Express Checkout Element（Apple Pay / Google Pay / Link 一键支付）
-      if (f.showExpressCheckout) {
-        pushLog("info", "checkout.createExpressCheckoutElement() + mount()");
-        const ece = checkoutRef.current.createExpressCheckoutElement({
-          buttonType: { applePay: "check-out", googlePay: "checkout", paypal: "buynow" },
-          buttonHeight: 48,
+      if (kind === "checkout") {
+        /* ── Checkout Sessions 分支 ── */
+        flowRef.current = "checkout";
+        intentKindRef.current = null;
+
+        pushLog("info", "stripe.initCheckoutElementsSdk({ clientSecret })");
+        checkoutRef.current = stripeRef.current.initCheckoutElementsSdk({ clientSecret: secretForInit });
+
+        checkoutRef.current.on("change", (session: any) => {
+          const label = session?.total?.total?.amount ?? "";
+          setTotalLabel(label);
+          setCanConfirm(!!session?.canConfirm);
+          pushLog("info", `event: change — total=${label || "?"} canConfirm=${!!session?.canConfirm}`);
         });
 
-        ece.on("availablepaymentmethodschange", (ev: any) => {
-          const pm = ev?.paymentMethods;
-          const names = pm
-            ? Object.keys(pm).filter((k) => pm[k])
-            : [];
-          pushLog("info", `event: availablepaymentmethodschange — ${
-            names.length ? names.join(", ") : "当前环境没有可用的一键支付按钮"
-          }`);
-        });
+        const loaded = await checkoutRef.current.loadActions();
+        if (loaded?.type === "error") {
+          pushLog("error", "loadActions 失败", loaded.error);
+          setBusy(null);
+          return;
+        }
+        actionsRef.current = loaded.actions ?? loaded;
+        pushLog("info", "checkout.loadActions() 完成");
 
-        // 关键：点击后必须用 confirm event 调 actions.confirm()
-        ece.on("confirm", async (ev: any) => {
-          pushLog("info", "event: expressCheckout confirm — 调用 actions.confirm()");
-          try {
-            const res = await actionsRef.current.confirm({ expressCheckoutConfirmEvent: ev });
-            if (res?.type === "error") {
-              pushLog("error", `Express Checkout 支付失败 — ${res.error?.message ?? "unknown"}`, res.error);
+        if (f.showExpressCheckout) {
+          pushLog("info", "checkout.createExpressCheckoutElement() + mount()");
+          const ece = checkoutRef.current.createExpressCheckoutElement({
+            buttonType: { applePay: "check-out", googlePay: "checkout", paypal: "buynow" },
+            buttonHeight: 48,
+          });
+
+          ece.on("availablepaymentmethodschange", (ev: any) => {
+            const pm = ev?.paymentMethods;
+            const names = pm ? Object.keys(pm).filter((k) => pm[k]) : [];
+            pushLog("info", `event: availablepaymentmethodschange — ${
+              names.length ? names.join(", ") : "当前环境没有可用的一键支付按钮"
+            }`);
+          });
+
+          ece.on("confirm", async (ev: any) => {
+            pushLog("info", "event: expressCheckout confirm — 调用 actions.confirm()");
+            try {
+              const res = await actionsRef.current.confirm({ expressCheckoutConfirmEvent: ev });
+              if (res?.type === "error") {
+                pushLog("error", `Express Checkout 支付失败 — ${res.error?.message ?? "unknown"}`, res.error);
+                ev?.paymentFailed?.({ reason: "fail" });
+              } else {
+                pushLog("success", "Express Checkout confirm 完成", res);
+              }
+            } catch (e: any) {
+              pushLog("error", "Express Checkout confirm 异常：" + (e?.message || String(e)));
               ev?.paymentFailed?.({ reason: "fail" });
-            } else {
-              pushLog("success", "Express Checkout confirm 完成", res);
             }
-          } catch (e: any) {
-            pushLog("error", "Express Checkout confirm 异常：" + (e?.message || String(e)));
-            ev?.paymentFailed?.({ reason: "fail" });
+          });
+
+          ece.mount("#stripe-express-checkout");
+          expressElRef.current = ece;
+          pushLog("info", "Express Checkout Element 已挂载");
+        }
+
+        if (f.showPaymentElement) {
+          pushLog("info", "checkout.createPaymentElement() + mount()");
+          const pe = checkoutRef.current.createPaymentElement();
+          pe.mount("#stripe-payment-element");
+          paymentElRef.current = pe;
+        }
+      } else {
+        /* ── Intent（PaymentIntent / SetupIntent）分支 ──
+         *   天枢订阅商品走这里 —— seti_ 开头。
+         *   Checkout Sessions SDK 不认 pi_/seti_，必须用 stripe.elements()。
+         */
+        flowRef.current = "intent";
+        intentKindRef.current = kind === "setup" ? "setup" : "payment";
+
+        pushLog("info", `stripe.elements({ clientSecret }) · 后续 confirm${kind === "setup" ? "Setup" : "Payment"}`);
+        const elements = stripeRef.current.elements({ clientSecret: secretForInit });
+        elementsRef.current = elements;
+
+        // Express Checkout 需要 amount/currency，而 SetupIntent 没有金额；只在 PaymentIntent 下挂
+        if (f.showExpressCheckout) {
+          if (kind === "setup") {
+            pushLog("info", "SetupIntent 没有金额，跳过 Express Checkout Element（Apple Pay 一键按钮需要金额）");
+          } else {
+            const ece = elements.create("expressCheckout", {
+              buttonType: { applePay: "check-out", googlePay: "checkout", paypal: "buynow" },
+              buttonHeight: 48,
+            });
+
+            ece.on("ready", (ev: any) => {
+              const pm = ev?.availablePaymentMethods;
+              const names = pm ? Object.keys(pm).filter((k: string) => pm[k]) : [];
+              pushLog("info", `event: expressCheckout ready — ${names.length ? names.join(", ") : "无可用一键支付"}`);
+            });
+
+            ece.on("confirm", async () => {
+              pushLog("info", "event: expressCheckout confirm — stripe.confirmPayment()");
+              const res = await stripeRef.current.confirmPayment({
+                elements,
+                clientSecret: secretForInit,
+                confirmParams: { return_url: `${window.location.origin}/stripe-demo/complete` },
+                redirect: "if_required",
+              });
+              if (res?.error) {
+                pushLog("error", `confirmPayment 失败 — ${res.error.message}`, res.error);
+              } else {
+                pushLog("success", "confirmPayment 完成", res);
+              }
+            });
+
+            ece.mount("#stripe-express-checkout");
+            expressElRef.current = ece;
+            pushLog("info", "Express Checkout Element 已挂载（PaymentIntent 流）");
           }
-        });
+        }
 
-        ece.mount("#stripe-express-checkout");
-        expressElRef.current = ece;
-        pushLog("info", "Express Checkout Element 已挂载（Apple Pay / Google Pay 视浏览器与地区而定）");
-      }
-
-      // 6) 挂载 Payment Element
-      if (f.showPaymentElement) {
-        pushLog("info", "checkout.createPaymentElement() + mount()");
-        const pe = checkoutRef.current.createPaymentElement();
-        pe.mount("#stripe-payment-element");
-        paymentElRef.current = pe;
+        if (f.showPaymentElement) {
+          pushLog("info", "elements.create('payment') + mount()");
+          const pe = elements.create("payment");
+          pe.mount("#stripe-payment-element");
+          paymentElRef.current = pe;
+          setCanConfirm(true);
+        }
       }
 
       setMounted(true);
-      pushLog("success", "组件已挂载，actions 已就绪");
+      pushLog("success", `组件已挂载（flow=${flowRef.current}${intentKindRef.current ? `, intent=${intentKindRef.current}` : ""}）`);
     } catch (e: any) {
       pushLog("error", "挂载失败：" + (e?.message || String(e)));
     } finally {
@@ -408,31 +492,72 @@ export default function StripeDemoPage() {
 
   /* ── 提交支付 ── */
   const confirmPayment = async () => {
-    const actions = actionsRef.current;
-    if (!actions) return pushLog("error", "请先挂载 Payment Element");
+    const flow = flowRef.current;
+    if (!flow) return pushLog("error", "请先挂载 Payment Element");
 
     try {
       setBusy("confirm");
-      const opts: any = {};
-      if (f.redirectIfRequired) opts.redirect = "if_required";
-      pushLog("info", `actions.confirm(${JSON.stringify(opts)}) …`);
 
-      const timeout = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("confirm() 超过 60 秒未返回")), 60000)
-      );
-      const result: any = await Promise.race([actions.confirm(opts), timeout]);
+      /* ── Checkout Sessions（cs_）流：actions.confirm() ── */
+      if (flow === "checkout") {
+        const actions = actionsRef.current;
+        if (!actions) return pushLog("error", "actions 未就绪");
 
-      if (result?.type === "error") {
-        pushLog("error", `支付失败 — ${result.error?.message ?? "unknown"}`, result.error);
-      } else {
-        pushLog("success", "confirm 返回成功（无即时错误）", result);
-        if (sessionId) {
-          const st = await callApi("/api/stripe/session-status", {
-            secretKey: f.secretKey.trim(),
-            sessionId,
-          });
-          if (st.ok) pushLog("info", `Session 状态：${st.data?.status} / payment_status=${st.data?.paymentStatus}`, st.data);
+        const opts: any = {};
+        if (f.redirectIfRequired) opts.redirect = "if_required";
+        pushLog("info", `actions.confirm(${JSON.stringify(opts)}) …`);
+
+        const timeout = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("confirm() 超过 60 秒未返回")), 60000)
+        );
+        const result: any = await Promise.race([actions.confirm(opts), timeout]);
+
+        if (result?.type === "error") {
+          pushLog("error", `支付失败 — ${result.error?.message ?? "unknown"}`, result.error);
+        } else {
+          pushLog("success", "confirm 返回成功（无即时错误）", result);
+          if (sessionId) {
+            const st = await callApi("/api/stripe/session-status", {
+              secretKey: f.secretKey.trim(),
+              sessionId,
+            });
+            if (st.ok) pushLog("info", `Session 状态：${st.data?.status} / payment_status=${st.data?.paymentStatus}`, st.data);
+          }
         }
+        return;
+      }
+
+      /* ── PaymentIntent / SetupIntent 流：stripe.confirmPayment / confirmSetup ── */
+      const elements = elementsRef.current;
+      const stripe = stripeRef.current;
+      if (!elements || !stripe) return pushLog("error", "elements / stripe 未就绪");
+
+      // Payment Element 要求先 submit() 把表单数据提交到 Stripe，再 confirm
+      pushLog("info", "elements.submit() …");
+      const sub = await elements.submit();
+      if (sub?.error) {
+        pushLog("error", `elements.submit() 失败 — ${sub.error.message}`, sub.error);
+        return;
+      }
+
+      const confirmArgs: any = {
+        elements,
+        clientSecret,
+        confirmParams: { return_url: `${window.location.origin}/stripe-demo/complete` },
+      };
+      if (f.redirectIfRequired) confirmArgs.redirect = "if_required";
+
+      const isSetup = intentKindRef.current === "setup";
+      pushLog("info", `stripe.${isSetup ? "confirmSetup" : "confirmPayment"}({ elements, clientSecret, … })`);
+
+      const res: any = isSetup
+        ? await stripe.confirmSetup(confirmArgs)
+        : await stripe.confirmPayment(confirmArgs);
+
+      if (res?.error) {
+        pushLog("error", `${isSetup ? "confirmSetup" : "confirmPayment"} 失败 — ${res.error.message}`, res.error);
+      } else {
+        pushLog("success", `${isSetup ? "confirmSetup" : "confirmPayment"} 完成`, res);
       }
     } catch (e: any) {
       pushLog("error", "confirm 失败：" + (e?.message || String(e)));
@@ -443,14 +568,23 @@ export default function StripeDemoPage() {
 
   const resetFlow = () => {
     try { paymentElRef.current?.destroy?.(); } catch {}
+    try { expressElRef.current?.destroy?.(); } catch {}
+    try { expressElRef.current?.unmount?.(); } catch {}
     paymentElRef.current = null;
+    expressElRef.current = null;
     checkoutRef.current = null;
     actionsRef.current = null;
+    elementsRef.current = null;
+    flowRef.current = null;
+    intentKindRef.current = null;
     setMounted(false);
     setCanConfirm(false);
     setTotalLabel("");
     setSessionId("");
-    pushLog("info", "已重置（下次挂载会创建新的 Session）");
+    // clientSecret 与 sessionId 是一对，留着旧 secret 会让「重置后改金额再挂载」
+    // 静默复用旧单，必须一起清掉才会重新建单
+    setClientSecret("");
+    pushLog("info", "已重置");
   };
 
   const copyText = async (key: string, text: string) => {
