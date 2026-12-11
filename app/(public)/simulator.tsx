@@ -53,10 +53,16 @@ function fmt(n: number) {
 // ─── Blog posts (mirrored on /blog index) ───
 const BLOG_POSTS = [
   {
+    slug: "payment-gateway-chargeback-costs",
+    title: "Payment Gateway Fees, Chargebacks and the True Cost of Failed Payments",
+    date: "Dec 11, 2026",
+    readTime: "6 min",
+  },
+  {
     slug: "apple-small-business-program-guide",
     title: "Apple App Store 30% vs 15%: The Complete Small Business Program Guide",
-    date: "Aug 8, 2026",
-    readTime: "9 min",
+    date: "Dec 11, 2026",
+    readTime: "3 min",
   },
   {
     slug: "google-play-brazil-wht-deep-dive",

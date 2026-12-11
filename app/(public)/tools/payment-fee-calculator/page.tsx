@@ -25,7 +25,7 @@ export default function Page() {
     </ul>
     <h2 className="text-xl font-bold text-zinc-100">Frequently asked questions</h2>
     <h3 className="font-semibold">Why can the effective fee exceed the quoted percentage?</h3><p>Fixed charges and monthly fees are additional deductions. A $0.30 fixed fee is 6% of a $5 payment, but only 0.6% of a $50 payment, before any percentage fee.</p>
-    <h3 className="font-semibold">Does this include VAT, refunds or chargebacks?</h3><p>No. It only models the fee quote entered, assuming every listed payment succeeds. Use actual processor statements for accounting and separate estimates for refunds, taxes, and other adjustments.</p>
+    <h3 className="font-semibold">Does this include VAT, refunds or chargebacks?</h3><p>No. It only models the fee quote entered, assuming every listed payment succeeds. Use actual processor statements for accounting and separate estimates for refunds, taxes, and other adjustments. For per-attempt gateway fees, failed payments and disputes, read our <Link href="/blog/payment-gateway-chargeback-costs" className="text-teal-300 underline">full payment-cost guide</Link>.</p>
     <p>For mobile app sales and store commissions, use the <Link href="/" className="underline text-teal-300">app proceeds simulator</Link>.</p>
   </>}><Calculator /></ToolPage>;
 }

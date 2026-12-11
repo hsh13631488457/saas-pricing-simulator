@@ -9,6 +9,13 @@ export const metadata = {
 
 const POSTS = [
   {
+    slug: "payment-gateway-chargeback-costs",
+    title: "Payment Gateway Fees, Chargebacks and the True Cost of Failed Payments",
+    excerpt: "Understand per-attempt gateway costs, risk blocks, disputed principal and fees — and compare how changes in acceptance and chargebacks affect retained proceeds.",
+    date: "December 11, 2026",
+    readTime: "6 min read",
+  },
+  {
     slug: "apple-small-business-program-guide",
     title: "Apple App Store 30% vs 15%: The Complete Small Business Program Guide",
     excerpt: "How the proceeds threshold works, how to compare commission scenarios, and how to build a forecast from financial reports.",
