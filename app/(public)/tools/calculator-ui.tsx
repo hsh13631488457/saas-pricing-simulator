@@ -26,23 +26,14 @@ export function Result({ label, value, detail }: { label: string; value: string;
 
 export function ToolPage({ title, intro, children, article }: { title: string; intro: string; children: ReactNode; article: ReactNode }) {
   return <div className="min-h-screen bg-slate-900 text-zinc-100">
-    <header className="border-b border-zinc-800">
-      <nav className="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center gap-4 text-sm">
-        <Link href="/" className="font-bold text-teal-300 text-lg">TrueProceeds</Link>
-        <Link href="/" className="hover:text-teal-300">App proceeds</Link>
-        <Link href="/tools/payment-fee-calculator" className="hover:text-teal-300">Payment fees</Link>
-        <Link href="/tools/app-ad-revenue-calculator" className="hover:text-teal-300">Ad revenue</Link>
-        <Link href="/blog" className="hover:text-teal-300">Guides</Link>
-      </nav>
-    </header>
-    <main className="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-8">
-      <div className="space-y-3"><p className="text-xs tracking-widest font-semibold text-teal-300 uppercase">Free business calculator</p>
-        <h1 className="text-3xl sm:text-4xl font-bold">{title}</h1>
-        <p className="text-zinc-400 max-w-3xl leading-relaxed">{intro}</p>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-10">
+      <div className="space-y-2"><p className="text-xs tracking-widest font-semibold text-teal-300 uppercase">Free business calculator</p>
+        <h1 className="text-2xl sm:text-3xl font-bold">{title}</h1>
+        <p className="text-sm sm:text-base text-zinc-400 max-w-3xl leading-relaxed">{intro}</p>
         <p className="text-xs text-zinc-400">No login · Inputs stay in your browser · Illustrative estimates only</p>
       </div>
       {children}
-      <article className="max-w-3xl space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">{article}</article>
+      <article className="max-w-4xl mx-auto space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">{article}</article>
     </main>
     <footer className="border-t border-zinc-800 text-sm text-zinc-400 px-4 py-6 flex flex-wrap justify-center gap-4">
       <Link href="/">Home</Link><Link href="/blog">Guides</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/disclaimer">Disclaimer</Link>

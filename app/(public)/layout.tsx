@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import AnalyticsPreferences from "./analytics-preferences";
+import SiteHeader from "./site-header";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -22,7 +23,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <head>
         <meta name="google-adsense-account" content="ca-pub-5204624113781742" />
       </head>
-      <body className="antialiased">
+      <body className="antialiased bg-slate-900">
+        <SiteHeader />
         {children}
         <AnalyticsPreferences />
       </body>

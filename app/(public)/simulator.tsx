@@ -93,17 +93,6 @@ function IconAlertTriangle() {
 }
 
 // ─── Brand icon: descending revenue waterfall bars ───
-function IconWaterfall() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 4v4h4V4H3z" />
-      <path d="M10 8v4h4V8h-4z" />
-      <path d="M17 12v4h4v-4h-4z" />
-      <path d="M13 20v-4" />
-      <path d="M19 16v4" />
-    </svg>
-  );
-}
 
 // ─── Waterfall Chart (horizontal stacked bar) ───
 function WaterfallChart({ items }: { items: { label: string; value: number; pct: number; color: string; textColor: string }[] }) {
@@ -235,24 +224,12 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col">
-      {/* Header */}
-      <header className="border-b border-zinc-800 px-4 sm:px-6 py-3 sm:py-4 flex items-center gap-2 sm:gap-3 shrink-0">
-        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-slate-900 shrink-0">
-          <IconWaterfall />
-        </div>
-        <h1 className="text-sm sm:text-lg font-semibold tracking-tight leading-tight">
-          <span className="sm:hidden">Revenue Simulator</span>
-          <span className="hidden sm:inline">Global App &amp; SaaS Revenue Simulator</span>
-        </h1>
-        <span className="ml-auto sm:ml-2 text-[10px] sm:text-xs font-medium bg-teal-500/15 text-teal-400 px-2 sm:px-2.5 py-0.5 rounded-full border border-teal-500/25 shrink-0">v2.0 Pro</span>
-      </header>
-
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-12">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-10">
         <section className="space-y-2">
-          <p className="text-xs uppercase tracking-widest text-teal-300 font-semibold">TrueProceeds · Free business calculators</p>
-          <h2 className="text-2xl sm:text-3xl font-bold">Estimate what you actually keep.</h2>
-          <p className="text-sm sm:text-base text-zinc-400 max-w-3xl">Model app and web sales deductions, then explore payment costs and advertising revenue. All calculators are planning tools, not settlement statements.</p>
-          <nav className="flex flex-wrap gap-4 pt-2 text-sm text-teal-300"><Link href="/tools/payment-fee-calculator">Payment fee comparison →</Link><Link href="/tools/app-ad-revenue-calculator">App ad revenue →</Link><Link href="/blog">Guides →</Link></nav>
+          <p className="text-xs uppercase tracking-widest text-teal-300 font-semibold">App monetization · IAP &amp; web sales</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">App &amp; SaaS revenue calculator</h1>
+          <p className="text-sm sm:text-base text-zinc-400 max-w-3xl">Estimate what you keep after platform fees, consumption tax and withholding tax across markets.</p>
+          <p className="text-xs text-zinc-400">Illustrative estimates only · No login required</p>
         </section>
         <section className="grid lg:grid-cols-[420px_1fr] gap-4 sm:gap-6">
           {/* ═══ LEFT: FORM ═══ */}
