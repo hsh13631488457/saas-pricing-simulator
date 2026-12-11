@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/blog/google-play-brazil-wht-deep-dive" },
   title: "Google Play Brazil's 35% Withholding Tax: A Deep Dive for Foreign Developers",
   description: "Why Brazil is the world's most expensive market for HK-based developers on Google Play. How the 35% WHT stacks with ISS and platform commission, and what non-HK restructuring saves.",
 };

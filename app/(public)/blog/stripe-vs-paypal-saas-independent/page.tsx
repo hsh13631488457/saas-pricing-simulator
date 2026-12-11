@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/blog/stripe-vs-paypal-saas-independent" },
   title: "Stripe vs PayPal for SaaS: Which Payment Platform Actually Costs Less?",
   description: "A break-even analysis of 2.9% + $0.30 vs 3.49% + $0.49 across pricing tiers, plus the hidden fees — currency conversion, chargebacks, dispute rates — that separate the two platforms.",
 };

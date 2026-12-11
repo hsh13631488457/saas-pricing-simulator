@@ -1,6 +1,8 @@
 import Link from "next/link";
+import ToolLinks from "../tool-links";
 
 export const metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog — Global App & SaaS Revenue Simulator",
   description: "In-depth guides on app store commissions, withholding tax, and payment platform economics for indie developers.",
 };
@@ -9,9 +11,9 @@ const POSTS = [
   {
     slug: "apple-small-business-program-guide",
     title: "Apple App Store 30% vs 15%: The Complete Small Business Program Guide",
-    excerpt: "How the $1M threshold works, when it resets, and what independent developers get wrong about the cliff — with real revenue scenarios from $100K to $1.5M ARR.",
-    date: "August 8, 2026",
-    readTime: "9 min read",
+    excerpt: "How the proceeds threshold works, how to compare commission scenarios, and how to build a forecast from financial reports.",
+    date: "December 11, 2026",
+    readTime: "3 min read",
   },
   {
     slug: "google-play-brazil-wht-deep-dive",
@@ -79,6 +81,7 @@ export default function BlogIndexPage() {
             </Link>
           ))}
         </div>
+        <div className="mt-10"><ToolLinks /></div>
       </main>
 
       <footer className="border-t border-zinc-800 px-4 sm:px-6 py-6 text-center text-sm text-zinc-500">

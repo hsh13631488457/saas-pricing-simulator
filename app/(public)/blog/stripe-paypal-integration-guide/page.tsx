@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/blog/stripe-paypal-integration-guide" },
   title: "How to Integrate Stripe & PayPal in a Next.js SaaS: Complete Developer Guide",
   description: "Step-by-step guide to integrating Stripe and PayPal payments in a Next.js 14 App Router SaaS — Payment Intents, PayPal Orders API, webhooks, environment variables, and production pitfalls.",
 };

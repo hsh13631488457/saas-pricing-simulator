@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import ToolLinks from "./tool-links";
 
 // ─── Tax rate dictionary (value / 10000) ───
 const CONSUMPTION_TAX_RATES: Record<string, number> = {"HND":0,"BRN":0,"ZAF":1500,"PER":1800,"NAM":0,"MOZ":0,"JAM":0,"LVA":2101,"EGY":1400,"DEU":1900,"FRA":2000,"BRB":1751,"TUR":2632,"BRA":1445,"UGA":2421,"LUX":1699,"TUN":0,"FIN":2550,"NIC":0,"AGO":0,"HUN":2700,"BIH":1699,"MWI":0,"PLW":0,"DMA":0,"GBR":2035,"TTO":0,"BHR":999,"LTU":2101,"BHS":999,"NPL":1533,"JPN":978,"MNG":0,"SAU":1499,"MNE":0,"KAZ":1600,"SRB":2000,"AFG":0,"XKS":1800,"MEX":1600,"YEM":0,"IND":1801,"CRI":0,"ROU":2100,"GRC":2401,"GRD":0,"TKM":0,"TCD":0,"TCA":0,"MMR":0,"CIV":1800,"CAN":0,"VGB":0,"NOR":2500,"CZE":2100,"JOR":0,"BGR":2000,"LCA":0,"MUS":1500,"ZWE":2159,"NGA":750,"GAB":0,"HKG":0,"LKA":0,"LBY":0,"AUT":2000,"AUS":1000,"MDV":0,"BOL":0,"RWA":0,"LBR":0,"SYC":0,"CYP":1900,"LBN":0,"PRY":0,"CYM":0,"VNM":1111,"TJK":1400,"MLT":1800,"PRT":2299,"IDN":1100,"MDG":0,"KHM":999,"HRV":2502,"BWA":0,"MLI":0,"MDA":2000,"CPV":0,"CHN":0,"CHL":1900,"GHA":2000,"CHE":809,"KGZ":1199,"VEN":0,"UKR":2000,"SGP":899,"PAN":0,"BFA":0,"PAK":0,"LAO":999,"TZA":2041,"NER":0,"SWZ":0,"ITA":2251,"ALB":2000,"ECU":0,"VUT":0,"ATG":0,"RUS":2200,"KOR":1000,"ZMB":1598,"MSR":0,"BMU":0,"DZA":0,"BEN":1800,"KWT":0,"ISR":0,"BEL":2101,"MKD":0,"EST":2401,"ISL":2401,"ESP":2128,"USA":0,"COL":1900,"SWE":2500,"URY":165,"COG":0,"COD":0,"PHL":1200,"BLZ":0,"MRT":0,"THA":700,"SVN":2202,"SVK":2299,"IRQ":0,"BLR":2000,"NLD":2101,"VCT":0,"QAT":0,"IRL":2299,"MAR":0,"KNA":0,"SEN":1800,"BTN":499,"UZB":1199,"ARM":2000,"GNB":0,"ARG":0,"KEN":1626,"ARE":500,"TON":0,"SUR":999,"OMN":499,"GEO":1800,"MAC":0,"POL":2299,"AZE":1800,"TWN":772,"GUY":0,"CMR":1923,"MYS":800,"DOM":0,"FSM":0,"GMB":0,"SLV":0,"AIA":0,"NRU":0,"STP":0,"SLE":0,"SLB":0,"PNG":0,"FJI":0,"NZL":1501,"GTM":0,"DNK":2500};
@@ -247,6 +248,12 @@ export default function Home() {
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-12">
+        <section className="space-y-2">
+          <p className="text-xs uppercase tracking-widest text-teal-300 font-semibold">TrueProceeds · Free business calculators</p>
+          <h2 className="text-2xl sm:text-3xl font-bold">Estimate what you actually keep.</h2>
+          <p className="text-sm sm:text-base text-zinc-400 max-w-3xl">Model app and web sales deductions, then explore payment costs and advertising revenue. All calculators are planning tools, not settlement statements.</p>
+          <nav className="flex flex-wrap gap-4 pt-2 text-sm text-teal-300"><Link href="/tools/payment-fee-calculator">Payment fee comparison →</Link><Link href="/tools/app-ad-revenue-calculator">App ad revenue →</Link><Link href="/blog">Guides →</Link></nav>
+        </section>
         <section className="grid lg:grid-cols-[420px_1fr] gap-4 sm:gap-6">
           {/* ═══ LEFT: FORM ═══ */}
           <div className="bg-zinc-800/70 border border-zinc-700/50 rounded-2xl p-4 sm:p-5 space-y-4 sm:space-y-5 self-start lg:sticky lg:top-8">
@@ -354,6 +361,8 @@ export default function Home() {
                     </p>
                   </div>
                   <button
+                    aria-label="Toggle modeled reduced commission"
+                    aria-pressed={sbpActive}
                     disabled={sbpDisabled}
                     onClick={() => setSbpManual(sbpManual === null ? false : !sbpManual)}
                     className={`relative w-11 h-6 rounded-full transition-colors duration-200 ${sbpDisabled ? "bg-zinc-700 cursor-not-allowed opacity-50" : sbpActive ? "bg-teal-500" : "bg-zinc-600"}`}
@@ -364,7 +373,7 @@ export default function Home() {
                 {sbpDisabled && (
                   <div className="mt-2 flex items-center gap-1.5 text-xs text-red-400">
                     <IconAlertTriangle />
-                    Annualized revenue exceeds $1M — standard 30% rate applied.
+                    Planning shortcut: annualized gross sales exceed $1M. This is not an eligibility decision.
                   </div>
                 )}
               </div>
@@ -463,6 +472,8 @@ export default function Home() {
           </div>
         </section>
 
+        <ToolLinks />
+
         {/* ═══ LATEST BLOG POSTS ═══ */}
         <section className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-4">
@@ -490,40 +501,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ═══ SEO ARTICLE ═══ */}
-        <article className="max-w-4xl mx-auto space-y-5 sm:space-y-6 text-sm sm:text-base text-zinc-300 leading-relaxed">
-          <h2 className="text-xl sm:text-2xl font-bold text-zinc-100">
-            Navigating App Store Tax &amp; Withholding Tax (WHT) for Global Developers
-          </h2>
-          <p>
-            For developers distributing software through Apple&apos;s App Store or Google Play, the path from a user&apos;s payment to the developer&apos;s bank account is far more complex than a simple commission deduction. In every jurisdiction where digital goods are sold, a layered system of consumption taxes, platform commissions, and withholding taxes collectively erodes gross revenue — sometimes by more than half. Understanding this full waterfall is essential to making informed decisions about which markets to prioritize, how to structure your legal entity, and whether to pursue the Small Business Program.
-          </p>
-          <p>
-            This simulator models the complete revenue waterfall across dozens of countries, using the actual consumption tax rates that Apple and Google apply in each jurisdiction. By selecting multiple target markets, developers can compare the net revenue impact of selling in, say, Hungary (27% VAT) versus the United States (0% platform-collected consumption tax) — and see exactly how much each layer of taxation costs them in absolute dollars.
-          </p>
-
-          <h3 className="text-lg sm:text-xl font-semibold text-zinc-100 pt-4">
-            The Hidden Cost of WHT in Brazil &amp; Taiwan
-          </h3>
-          <p>
-            Brazil imposes some of the most aggressive withholding tax rates on foreign app developers in the world. For developers distributing through Google Play with a Hong Kong entity, Brazil levies a staggering 35% WHT on the full gross revenue — not on the developer&apos;s proceeds after commission, but on the entire sale price including the portion Google retains. This means a developer can lose 35% of gross to WHT plus 3% to ISS (Brazil&apos;s service tax) plus 15% platform commission on the post-tax base, leaving barely 40 cents of every dollar earned. Switching to a non-HK entity reduces the Google Play WHT to 25%, while Apple developers face WHT on proceeds only — 25% for HK entities, 15% for non-HK — making Apple marginally more favorable in this market.
-          </p>
-          <p>
-            Taiwan presents a more moderate but still noteworthy WHT regime. Both Apple and Google withhold 3% of the developer&apos;s proceeds (after commission). While 3% sounds trivial, when stacked on top of Taiwan&apos;s 5% VAT and the platform commission, the cumulative leakage can surprise developers who projected revenue using only the headline commission rate. For developers scaling across APAC, these small percentages compound into significant absolute numbers that directly impact unit economics and payback periods.
-          </p>
-
-          <h3 className="text-lg sm:text-xl font-semibold text-zinc-100 pt-4">
-            Small Business Program vs. Standard 30%
-          </h3>
-          <p>
-            Both Apple and Google offer reduced commission programs for developers earning under $1 million in annual revenue. Apple&apos;s App Store Small Business Program and Google&apos;s equivalent both cut the commission from 30% to 15% — effectively doubling the developer&apos;s share of each post-tax dollar earned through the platform. The qualification threshold is evaluated on a trailing twelve-month basis, and crossing the $1M mark even briefly resets the rate to 30% for the remainder of the evaluation period.
-          </p>
-          <p>
-            The financial cliff at $1M creates genuine strategic tension. A developer earning $80,000 per month retains the 15% rate and keeps roughly $68,000 after commission (before taxes). Crossing the $1M threshold resets the rate to 30%, dropping the monthly take-home to approximately $56,000 — a $12,000 monthly cliff that persists for the rest of the year. This simulator&apos;s auto-detection mirrors this threshold: when projected annual revenue exceeds $1M, the Small Business Program toggle automatically disables, forcing the 30% standard rate. Developers can use this tool to model scenarios on both sides of the threshold and make data-driven decisions about growth timing, pricing adjustments, or entity restructuring.
-          </p>
-          <p>
-            The interplay between commission rates, consumption taxes, and withholding taxes makes global app distribution a genuinely complex financial optimization problem. A market that looks attractive at the gross revenue level may prove unprofitable once all three layers of deduction are applied — and conversely, a smaller market with favorable tax treatment may deliver superior net margins. This simulator arms developers with the granular, country-level data they need to make these decisions with confidence rather than intuition.
-          </p>
+        <article className="max-w-4xl mx-auto space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-100">How to interpret your revenue estimate</h2>
+          <p>Gross sales are what customers pay before deductions. Proceeds are the amount left after the modeled consumption tax, commission or processing fee, and withholding tax. Neither is necessarily cash deposited in your bank account: refunds, reserves, exchange rates and payout timing can create further differences.</p>
+          <h3 className="text-lg font-semibold text-zinc-100">A worked example</h3>
+          <p>Suppose customers pay $1,000 and the modeled tax deduction is $100. A 15% commission on the $900 remaining is $135, leaving $765 before withholding. If a hypothetical 3% withholding applies to that amount, the modeled proceeds are $742.05. That is 74.2% of customer spending. These are illustrative assumptions, not rates for a specific country.</p>
+          <h3 className="text-lg font-semibold text-zinc-100">What this simulator can and cannot tell you</h3>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>Selected markets receive equal shares of total sales. Run markets individually if your actual distribution is uneven.</li>
+            <li>Platform fee and country tax inputs are simplified reference assumptions, not verified live rates. Tax-inclusive price treatment, developer location, contracts and eligibility may differ.</li>
+            <li>The reduced commission toggle uses an annualized gross-sales threshold as a planning shortcut, not an eligibility determination. See <a className="underline text-teal-300" href="https://developer.apple.com/app-store/small-business-program/">Apple’s program terms</a> and <a className="underline text-teal-300" href="https://support.google.com/googleplay/android-developer/answer/112622">Google Play’s service fee guidance</a>.</li>
+            <li>Use actual financial reports and processor quotes before forecasting a business decision. This model excludes refunds, chargebacks, currency conversion and reserves.</li>
+          </ul>
+          <h3 className="text-lg font-semibold text-zinc-100">Where to go next</h3>
+          <p>If you sell through a website, use the <Link className="underline text-teal-300" href="/tools/payment-fee-calculator">payment fee calculator</Link> with your own fee quotes. If your app is ad-supported, the <Link className="underline text-teal-300" href="/tools/app-ad-revenue-calculator">advertising revenue calculator</Link> estimates income using impressions and eCPM.</p>
         </article>
       </main>
 

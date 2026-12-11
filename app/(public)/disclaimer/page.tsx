@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/disclaimer" },
   title: "Disclaimer — Global App & SaaS Revenue Simulator",
   description: "Disclaimer for the Global App & SaaS Revenue Simulator.",
 };

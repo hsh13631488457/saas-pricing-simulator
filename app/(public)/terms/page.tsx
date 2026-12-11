@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service — Global App & SaaS Revenue Simulator",
   description: "Terms of service for the Global App & SaaS Revenue Simulator.",
 };
