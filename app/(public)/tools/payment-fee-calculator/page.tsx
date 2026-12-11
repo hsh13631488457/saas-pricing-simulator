@@ -4,18 +4,20 @@ import Calculator from "./calculator";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Payment Fee Calculator — Compare Payment Processor Costs | TrueProceeds",
-  description: "Compare two payment processor quotes including percentage, per-transaction and monthly fees. Estimate net proceeds, effective fees and break-even volume.",
+  title: "Payment Fee Calculator — Compare Stripe, PayPal & Airwallex | TrueProceeds",
+  description: "Compare Stripe, PayPal, Airwallex and custom payment processing quotes. Estimate net proceeds, effective fees and break-even volume using editable rates.",
   alternates: { canonical: "/tools/payment-fee-calculator" },
 };
 
 export default function Page() {
-  return <ToolPage title="Payment fee calculator" intro="Compare payment processing quotes side by side. Find out how much of each month's sales you keep and which quote becomes cheaper as transaction volume changes." article={<>
+  return <ToolPage title="Payment fee calculator" intro="Compare Stripe, PayPal, Airwallex or your own payment processing quote side by side. Find out how much of each month's sales you keep and which quote becomes cheaper as transaction volume changes." article={<>
     <h2 className="text-xl font-bold text-zinc-100">How payment processing costs work</h2>
     <p>Enter the average amount collected per successful payment, the number of payments in a month, and both processor quotes. Use the same currency and period for a fair comparison. The percentage fee scales with sales, the fixed fee scales with payment count, and the monthly fee is charged even if there are no sales.</p>
     <p className="rounded-lg bg-zinc-800 p-4 font-mono text-sm">Total fees = sales × percentage fee + payment count × fixed fee + monthly fee. Proceeds = sales − total fees.</p>
+    <h2 className="text-xl font-bold text-zinc-100">Compare payment provider pricing</h2>
+    <p>The named presets reflect public US domestic pricing for specific payment products, reviewed December 11, 2026. Select any two, then edit the terms to reflect the actual quote. Use the pricing links in the calculator to check the latest fee schedules. The model assumes all listed payments succeed, and does not assume that different providers have the same acceptance rates or capabilities. Airwallex can charge gateway fees on unsuccessful attempts as well; this basic calculator excludes those attempts.</p>
     <h2 className="text-xl font-bold text-zinc-100">Worked example: selling a $20 subscription</h2>
-    <p>With 500 successful payments, gross sales are $10,000. Example A (2.9% + $0.30) costs $440. Example B (2.5% + $0.10 + $49 monthly) costs $349. At 500 payments, B saves $91, but at 100 payments it costs $109 versus $88 for A. The two cost lines cross at 175 payments.</p>
+    <p>With 500 successful payments, gross sales are $10,000. Hypothetical quote A (2.9% + $0.30) costs $440. Example B (2.5% + $0.10 + $49 monthly) costs $349. At 500 payments, B saves $91, but at 100 payments it costs $109 versus $88 for A. The two cost lines cross at 175 payments.</p>
     <h2 className="text-xl font-bold text-zinc-100">Before choosing a processor</h2>
     <ul className="list-disc pl-5 space-y-2">
       <li>Confirm whether cross-border cards, currency conversion and payout costs are included in each quote.</li>
