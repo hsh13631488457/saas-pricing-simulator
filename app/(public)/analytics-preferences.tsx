@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { articleClick, setTrackingConsent } from "./usage";
 import Link from "next/link";
 
 const KEY = "trueproceeds-analytics-choice";
@@ -20,9 +21,20 @@ export default function AnalyticsPreferences() {
     setReady(true);
   }, []);
 
+  useEffect(() => {
+    if (choice !== "allow") return;
+    setTrackingConsent(true);
+    document.addEventListener("click", articleClick, true);
+    return () => {
+      setTrackingConsent(false);
+      document.removeEventListener("click", articleClick, true);
+    };
+  }, [choice]);
+
   function choose(next: "allow" | "decline") {
     try { localStorage.setItem(KEY, next); } catch { /* Preference is session-only. */ }
     if (choice === "allow" && next === "decline") {
+      setTrackingConsent(false);
       Object.assign(window, { [`ga-disable-${GA_ID}`]: true });
       setChoice(next);
       setOpen(false);

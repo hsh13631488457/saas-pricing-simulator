@@ -1,5 +1,6 @@
 "use client";
 
+import { useUsage } from "./usage";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import ToolLinks from "./tool-links";
@@ -219,6 +220,9 @@ export default function Home() {
     return t;
   }, [results]);
 
+  const track = useUsage("app_proceeds",
+    [entity, platform, bizModel, unitPrice, transactions, selectedMarkets, sbpManual],
+    selectedMarkets.length > 0 && unitPrice > 0 && Number.isFinite(totals.net));
   const margin = totals.gross > 0 ? (totals.net / totals.gross) * 100 : 0;
 
   const waterfallItems = totals.gross > 0 ? [
@@ -254,7 +258,7 @@ export default function Home() {
             {/* Platform */}
             <div className="space-y-1.5">
               <label className="text-sm text-zinc-300">Platform</label>
-              <select value={platform} onChange={(e) => setPlatform(e.target.value as Platform)} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500/50">
+              <select value={platform} onChange={(e) => { setPlatform(e.target.value as Platform); track("platform_change", { selected_platform: e.target.value }); }} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500/50">
                 <option value="apple">Apple App Store</option>
                 <option value="google">Google Play</option>
                 <option value="stripe">Stripe (Web)</option>
@@ -303,14 +307,14 @@ export default function Home() {
                 <div className="bg-zinc-900 border border-zinc-700 rounded-lg max-h-52 overflow-y-auto">
                   <div className="flex gap-2 px-3 py-2 border-b border-zinc-700/50 sticky top-0 bg-zinc-900 z-10">
                     <button
-                      onClick={() => setSelectedMarkets(POPULAR_MARKETS.map((m) => m.code))}
+                      onClick={() => { setSelectedMarkets(POPULAR_MARKETS.map((m) => m.code)); track("market_change", { market_code: "all", market_action: "all" }); }}
                       className="text-xs text-teal-400 hover:text-teal-300 transition-colors"
                     >
                       Select All
                     </button>
                     <span className="text-zinc-600">|</span>
                     <button
-                      onClick={() => setSelectedMarkets([])}
+                      onClick={() => { setSelectedMarkets([]); track("market_change", { market_code: "all", market_action: "clear" }); }}
                       className="text-xs text-zinc-400 hover:text-zinc-300 transition-colors"
                     >
                       Deselect All
@@ -320,7 +324,7 @@ export default function Home() {
                     const checked = selectedMarkets.includes(m.code);
                     const rate = (CONSUMPTION_TAX_RATES[m.code] ?? 0) / 100;
                     return (
-                      <button key={m.code} onClick={() => toggleMarket(m.code)} className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-zinc-800 transition-colors ${checked ? "text-teal-400" : "text-zinc-300"}`}>
+                      <button key={m.code} onClick={() => { toggleMarket(m.code); track("market_change", { market_code: m.code, market_action: checked ? "remove" : "add" }); }} className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-zinc-800 transition-colors ${checked ? "text-teal-400" : "text-zinc-300"}`}>
                         <span className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${checked ? "bg-teal-500 border-teal-500" : "border-zinc-600"}`}>
                           {checked && <IconCheck />}
                         </span>

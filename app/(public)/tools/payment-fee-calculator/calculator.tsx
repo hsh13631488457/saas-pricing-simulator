@@ -1,5 +1,6 @@
 "use client";
 
+import { useUsage } from "../../usage";
 import { useState } from "react";
 import { money, NumberField, Result } from "../calculator-ui";
 import { paymentFees } from "../formulas";
@@ -12,6 +13,9 @@ export default function Calculator() {
   const [a, setA] = useState<Selection>(() => selectPreset("stripe"));
   const [b, setB] = useState<Selection>(() => selectPreset("paypal-checkout"));
   const results = [a, b].map(q => paymentFees(price, count, q.rate, q.fixed, q.monthly));
+  const track = useUsage("payment_fee", [price, count, a, b],
+    price > 0 && count > 0 && results.every(r => Number.isFinite(r.proceeds)),
+    a.preset !== b.preset ? [a.preset, b.preset].sort().join("_") : undefined);
   const diff = results[0].fees - results[1].fees;
   const labels = [a, b].map((q, i) => {
     const name = providerName(q.preset);
@@ -38,13 +42,13 @@ export default function Calculator() {
           <legend className="font-semibold px-2">{name}</legend>
           <label className="block space-y-2 text-sm text-zinc-300">
             <span>Payment provider</span>
-            <select value={quote.preset} onChange={e => set(selectPreset(e.target.value as PresetId))} className="w-full min-w-0 rounded-lg border border-zinc-600 bg-slate-950 px-2 py-3 text-sm text-zinc-100 focus:ring-2 focus:ring-teal-400">
+            <select value={quote.preset} onChange={e => { const id = e.target.value as PresetId; set(selectPreset(id)); track("provider_change", { provider_id: id }); }} className="w-full min-w-0 rounded-lg border border-zinc-600 bg-slate-950 px-2 py-3 text-sm text-zinc-100 focus:ring-2 focus:ring-teal-400">
               {PRESETS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
             </select>
           </label>
-          <NumberField label="Percentage fee (%)" value={quote.rate} onChange={rate => set({...quote, rate, edited: true})} max={100} step={0.01}/>
-          <NumberField label="Fixed fee per successful payment (USD)" value={quote.fixed} onChange={fixed => set({...quote, fixed, edited: true})} step={0.01}/>
-          <NumberField label="Monthly fee (USD)" value={quote.monthly} onChange={monthly => set({...quote, monthly, edited: true})} step={0.01}/>
+          <NumberField label="Percentage fee (%)" value={quote.rate} onChange={rate => { set({...quote, rate, edited: true}); track("fee_customize", { fee_type: "rate" }); }} max={100} step={0.01}/>
+          <NumberField label="Fixed fee per successful payment (USD)" value={quote.fixed} onChange={fixed => { set({...quote, fixed, edited: true}); track("fee_customize", { fee_type: "fixed" }); }} step={0.01}/>
+          <NumberField label="Monthly fee (USD)" value={quote.monthly} onChange={monthly => { set({...quote, monthly, edited: true}); track("fee_customize", { fee_type: "monthly" }); }} step={0.01}/>
           <div className="text-xs leading-relaxed space-y-2 text-zinc-400">
             {quote.edited && <p className="text-amber-300">Custom-adjusted quote</p>}
             <p>{preset.note}</p>

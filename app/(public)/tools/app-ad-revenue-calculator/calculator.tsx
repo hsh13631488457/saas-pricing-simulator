@@ -1,5 +1,6 @@
 "use client";
 
+import { useUsage } from "../../usage";
 import { useState } from "react";
 import { NumberField, Result, money } from "../calculator-ui";
 import { adRevenue } from "../formulas";
@@ -11,6 +12,7 @@ export default function Calculator() {
   const [ecpm, setEcpm] = useState(3);
   const [days, setDays] = useState(30);
   const r = adRevenue(dau, requests, fill, ecpm, days);
+  useUsage("ad_revenue", [dau, requests, fill, ecpm, days], dau > 0 && days > 0 && Number.isFinite(r.revenue));
   return <section className="grid lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] gap-4 sm:gap-6 items-start">
     <div className="rounded-2xl border border-zinc-700 bg-zinc-800/60 p-4 sm:p-5 space-y-5 min-w-0">
     <p className="text-xs uppercase tracking-widest font-semibold text-zinc-400">Configuration</p>
