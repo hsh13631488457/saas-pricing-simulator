@@ -6,6 +6,13 @@ import SiteHeader from "./site-header";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+  },
   metadataBase: new URL("https://trueproceeds.com"),
   title: "TrueProceeds — App Revenue & Payment Fee Calculators",
   description: "Estimate app store proceeds, compare payment processing fees, and forecast in-app advertising revenue with free, transparent calculators.",
