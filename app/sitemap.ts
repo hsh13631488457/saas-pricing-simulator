@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/google-play-brazil-wht-deep-dive",
     "/blog/stripe-vs-paypal-saas-independent",
     "/blog/stripe-paypal-integration-guide",
+    "/about", "/contact", "/methodology",
     "/privacy",
     "/terms",
     "/disclaimer",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata, Viewport } from "next";
 import AnalyticsPreferences from "./analytics-preferences";
 import SiteHeader from "./site-header";
@@ -26,6 +27,14 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <body className="antialiased bg-slate-900">
         <SiteHeader />
         {children}
+        <footer className="border-t border-slate-700 px-5 py-8 text-sm text-zinc-400">
+          <div className="max-w-7xl mx-auto flex flex-wrap justify-between gap-5">
+            <div><b className="text-zinc-200">© 2026 TrueProceeds</b><p className="mt-1 text-xs">Planning estimates only. No tax, legal or financial advice.</p></div>
+            <nav aria-label="Footer" className="flex items-center flex-wrap gap-4">
+              {Object.entries({"/":"Calculators","/blog":"Guides","/methodology":"Methodology","/about":"About","/contact":"Contact","/privacy":"Privacy","/terms":"Terms","/disclaimer":"Disclaimer"}).map(([href,label])=><Link className="hover:text-teal-300" key={href} href={href}>{label}</Link>)}
+            </nav>
+          </div>
+        </footer>
         <AnalyticsPreferences />
       </body>
     </html>

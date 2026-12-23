@@ -3,10 +3,12 @@
 import { useUsage } from "./usage";
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { brazilWht, storeProceeds, paymentFees } from "./tools/formulas";
+import { selectPreset } from "./tools/payment-fee-calculator/presets";
 import ToolLinks from "./tool-links";
 
 // ─── Tax rate dictionary (value / 10000) ───
-const CONSUMPTION_TAX_RATES: Record<string, number> = {"HND":0,"BRN":0,"ZAF":1500,"PER":1800,"NAM":0,"MOZ":0,"JAM":0,"LVA":2101,"EGY":1400,"DEU":1900,"FRA":2000,"BRB":1751,"TUR":2632,"BRA":1445,"UGA":2421,"LUX":1699,"TUN":0,"FIN":2550,"NIC":0,"AGO":0,"HUN":2700,"BIH":1699,"MWI":0,"PLW":0,"DMA":0,"GBR":2035,"TTO":0,"BHR":999,"LTU":2101,"BHS":999,"NPL":1533,"JPN":978,"MNG":0,"SAU":1499,"MNE":0,"KAZ":1600,"SRB":2000,"AFG":0,"XKS":1800,"MEX":1600,"YEM":0,"IND":1801,"CRI":0,"ROU":2100,"GRC":2401,"GRD":0,"TKM":0,"TCD":0,"TCA":0,"MMR":0,"CIV":1800,"CAN":0,"VGB":0,"NOR":2500,"CZE":2100,"JOR":0,"BGR":2000,"LCA":0,"MUS":1500,"ZWE":2159,"NGA":750,"GAB":0,"HKG":0,"LKA":0,"LBY":0,"AUT":2000,"AUS":1000,"MDV":0,"BOL":0,"RWA":0,"LBR":0,"SYC":0,"CYP":1900,"LBN":0,"PRY":0,"CYM":0,"VNM":1111,"TJK":1400,"MLT":1800,"PRT":2299,"IDN":1100,"MDG":0,"KHM":999,"HRV":2502,"BWA":0,"MLI":0,"MDA":2000,"CPV":0,"CHN":0,"CHL":1900,"GHA":2000,"CHE":809,"KGZ":1199,"VEN":0,"UKR":2000,"SGP":899,"PAN":0,"BFA":0,"PAK":0,"LAO":999,"TZA":2041,"NER":0,"SWZ":0,"ITA":2251,"ALB":2000,"ECU":0,"VUT":0,"ATG":0,"RUS":2200,"KOR":1000,"ZMB":1598,"MSR":0,"BMU":0,"DZA":0,"BEN":1800,"KWT":0,"ISR":0,"BEL":2101,"MKD":0,"EST":2401,"ISL":2401,"ESP":2128,"USA":0,"COL":1900,"SWE":2500,"URY":165,"COG":0,"COD":0,"PHL":1200,"BLZ":0,"MRT":0,"THA":700,"SVN":2202,"SVK":2299,"IRQ":0,"BLR":2000,"NLD":2101,"VCT":0,"QAT":0,"IRL":2299,"MAR":0,"KNA":0,"SEN":1800,"BTN":499,"UZB":1199,"ARM":2000,"GNB":0,"ARG":0,"KEN":1626,"ARE":500,"TON":0,"SUR":999,"OMN":499,"GEO":1800,"MAC":0,"POL":2299,"AZE":1800,"TWN":772,"GUY":0,"CMR":1923,"MYS":800,"DOM":0,"FSM":0,"GMB":0,"SLV":0,"AIA":0,"NRU":0,"STP":0,"SLE":0,"SLB":0,"PNG":0,"FJI":0,"NZL":1501,"GTM":0,"DNK":2500};
+const EXAMPLE_DEDUCTION_BPS: Record<string, number> = {"HND":0,"BRN":0,"ZAF":1500,"PER":1800,"NAM":0,"MOZ":0,"JAM":0,"LVA":2101,"EGY":1400,"DEU":1900,"FRA":2000,"BRB":1751,"TUR":2632,"BRA":1445,"UGA":2421,"LUX":1699,"TUN":0,"FIN":2550,"NIC":0,"AGO":0,"HUN":2700,"BIH":1699,"MWI":0,"PLW":0,"DMA":0,"GBR":2035,"TTO":0,"BHR":999,"LTU":2101,"BHS":999,"NPL":1533,"JPN":978,"MNG":0,"SAU":1499,"MNE":0,"KAZ":1600,"SRB":2000,"AFG":0,"XKS":1800,"MEX":1600,"YEM":0,"IND":1801,"CRI":0,"ROU":2100,"GRC":2401,"GRD":0,"TKM":0,"TCD":0,"TCA":0,"MMR":0,"CIV":1800,"CAN":0,"VGB":0,"NOR":2500,"CZE":2100,"JOR":0,"BGR":2000,"LCA":0,"MUS":1500,"ZWE":2159,"NGA":750,"GAB":0,"HKG":0,"LKA":0,"LBY":0,"AUT":2000,"AUS":1000,"MDV":0,"BOL":0,"RWA":0,"LBR":0,"SYC":0,"CYP":1900,"LBN":0,"PRY":0,"CYM":0,"VNM":1111,"TJK":1400,"MLT":1800,"PRT":2299,"IDN":1100,"MDG":0,"KHM":999,"HRV":2502,"BWA":0,"MLI":0,"MDA":2000,"CPV":0,"CHN":0,"CHL":1900,"GHA":2000,"CHE":809,"KGZ":1199,"VEN":0,"UKR":2000,"SGP":899,"PAN":0,"BFA":0,"PAK":0,"LAO":999,"TZA":2041,"NER":0,"SWZ":0,"ITA":2251,"ALB":2000,"ECU":0,"VUT":0,"ATG":0,"RUS":2200,"KOR":1000,"ZMB":1598,"MSR":0,"BMU":0,"DZA":0,"BEN":1800,"KWT":0,"ISR":0,"BEL":2101,"MKD":0,"EST":2401,"ISL":2401,"ESP":2128,"USA":0,"COL":1900,"SWE":2500,"URY":165,"COG":0,"COD":0,"PHL":1200,"BLZ":0,"MRT":0,"THA":700,"SVN":2202,"SVK":2299,"IRQ":0,"BLR":2000,"NLD":2101,"VCT":0,"QAT":0,"IRL":2299,"MAR":0,"KNA":0,"SEN":1800,"BTN":499,"UZB":1199,"ARM":2000,"GNB":0,"ARG":0,"KEN":1626,"ARE":500,"TON":0,"SUR":999,"OMN":499,"GEO":1800,"MAC":0,"POL":2299,"AZE":1800,"TWN":772,"GUY":0,"CMR":1923,"MYS":800,"DOM":0,"FSM":0,"GMB":0,"SLV":0,"AIA":0,"NRU":0,"STP":0,"SLE":0,"SLB":0,"PNG":0,"FJI":0,"NZL":1501,"GTM":0,"DNK":2500};
 
 const COUNTRY_NAMES: Record<string, string> = {
   HND:"Honduras",BRN:"Brunei",ZAF:"South Africa",PER:"Peru",NAM:"Namibia",MOZ:"Mozambique",JAM:"Jamaica",LVA:"Latvia",EGY:"Egypt",DEU:"Germany",
@@ -29,13 +31,12 @@ const COUNTRY_NAMES: Record<string, string> = {
   PNG:"Papua New Guinea",FJI:"Fiji",NZL:"New Zealand",GTM:"Guatemala",DNK:"Denmark",
 };
 
-const POPULAR_MARKETS: { code: string; name: string }[] = Object.keys(CONSUMPTION_TAX_RATES)
+const POPULAR_MARKETS: { code: string; name: string }[] = Object.keys(EXAMPLE_DEDUCTION_BPS)
   .map((code) => ({ code, name: COUNTRY_NAMES[code] ?? code }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
 type Platform = "apple" | "google" | "stripe" | "paypal";
-type Entity = "hk" | "non-hk";
-type BizModel = "onetime" | "monthly" | "yearly";
+type Scenario = "brl" | "standard" | "extra";
 
 interface CountryResult {
   code: string;
@@ -48,7 +49,7 @@ interface CountryResult {
 }
 
 function fmt(n: number) {
-  return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 // ─── Blog posts (mirrored on /blog index) ───
@@ -56,32 +57,32 @@ const BLOG_POSTS = [
   {
     slug: "payment-gateway-chargeback-costs",
     title: "Payment Gateway Fees, Chargebacks and the True Cost of Failed Payments",
-    date: "Dec 11, 2026",
+    date: "Dec 23, 2026",
     readTime: "6 min",
   },
   {
     slug: "apple-small-business-program-guide",
-    title: "Apple App Store 30% vs 15%: The Complete Small Business Program Guide",
-    date: "Dec 11, 2026",
+    title: "Apple App Store 30% vs 15%: Small Business Program Guide",
+    date: "Dec 23, 2026",
     readTime: "3 min",
   },
   {
     slug: "google-play-brazil-wht-deep-dive",
-    title: "Google Play Brazil's 35% Withholding Tax: A Deep Dive for Foreign Developers",
-    date: "Aug 8, 2026",
-    readTime: "11 min",
+    title: "Google Play Brazil withholding tax: when do 25% and 35% apply?",
+    date: "Dec 23, 2026",
+    readTime: "2 min read",
   },
   {
     slug: "stripe-vs-paypal-saas-independent",
-    title: "Stripe vs PayPal for SaaS: Which Payment Platform Actually Costs Less?",
-    date: "Aug 8, 2026",
-    readTime: "10 min",
+    title: "Stripe vs PayPal fees for SaaS: what changes with order size?",
+    date: "Dec 23, 2026",
+    readTime: "2 min read",
   },
   {
     slug: "stripe-paypal-integration-guide",
-    title: "How to Integrate Stripe & PayPal in a Next.js SaaS: Complete Developer Guide",
-    date: "Aug 8, 2026",
-    readTime: "13 min",
+    title: "Stripe and PayPal in Next.js: verify payment before fulfillment",
+    date: "Dec 23, 2026",
+    readTime: "2 min read",
   },
 ];
 
@@ -95,9 +96,7 @@ function IconChevron({ open }: { open: boolean }) {
 function IconCheck() {
   return (<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>);
 }
-function IconAlertTriangle() {
-  return (<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>);
-}
+
 
 // ─── Brand icon: descending revenue waterfall bars ───
 
@@ -136,25 +135,17 @@ function WaterfallChart({ items }: { items: { label: string; value: number; pct:
 
 // ─── Main ───
 export default function Home() {
-  const [entity, setEntity] = useState<Entity>("non-hk");
+  const [scenario, setScenario] = useState<Scenario>("standard");
   const [platform, setPlatform] = useState<Platform>("apple");
-  const [bizModel, setBizModel] = useState<BizModel>("monthly");
+  const [rates, setRates] = useState<Record<string, number>>({});
   const [unitPrice, setUnitPrice] = useState(20);
-  const [transactions, setTransactions] = useState(1);
+  const [transactions, setTransactions] = useState(2);
   const grossSales = unitPrice * transactions;
   const [selectedMarkets, setSelectedMarkets] = useState<string[]>(["USA", "JPN"]);
-  const [sbpManual, setSbpManual] = useState<boolean | null>(null);
+  const [commissionPct, setCommission] = useState(15);
   const [marketsOpen, setMarketsOpen] = useState(false);
 
   const isAppStore = platform === "apple" || platform === "google";
-
-  const annualized = useMemo(() => {
-    if (bizModel === "monthly") return grossSales * 12;
-    return grossSales;
-  }, [grossSales, bizModel]);
-
-  const sbpDisabled = annualized > 1_000_000;
-  const sbpActive = sbpDisabled ? false : sbpManual !== null ? sbpManual : true;
 
   const toggleMarket = (code: string) => {
     setSelectedMarkets((prev) =>
@@ -169,32 +160,12 @@ export default function Home() {
 
     return selectedMarkets.map((code): CountryResult => {
       const mkt = POPULAR_MARKETS.find((m) => m.code === code);
-      const taxRate = (CONSUMPTION_TAX_RATES[code] ?? 0) / 10000;
-
-      let tax = 0;
-      let commission = 0;
-      let wht = 0;
-
-      if (platform === "stripe") {
-        commission = perGross * 0.029 + perTx * 0.3;
-      } else if (platform === "paypal") {
-        commission = perGross * 0.0349 + perTx * 0.49;
-      } else {
-        tax = perGross * taxRate;
-        const commBase = perGross - tax;
-        commission = commBase * (sbpActive ? 0.15 : 0.3);
-        const proceeds = commBase - commission;
-
-        if (code === "TWN") {
-          wht = proceeds * 0.03;
-        } else if (code === "BRA") {
-          if (platform === "google") {
-            wht = entity === "hk" ? perGross * 0.35 : perGross * 0.25;
-          } else {
-            wht = entity === "hk" ? proceeds * 0.25 : proceeds * 0.15;
-          }
-        }
-      }
+      const store = storeProceeds(perGross, rates[code] ?? EXAMPLE_DEDUCTION_BPS[code] / 100,
+        commissionPct, brazilWht(platform, code, scenario));
+      const quote = selectPreset(platform === "stripe" ? "stripe" : "paypal-checkout");
+      const { tax, commission, wht } = isAppStore ? store : {
+        tax: 0, wht: 0, commission: paymentFees(unitPrice, perTx, quote.rate, quote.fixed, 0).fees
+      };
 
       return {
         code,
@@ -206,7 +177,7 @@ export default function Home() {
         net: perGross - tax - commission - wht,
       };
     });
-  }, [grossSales, transactions, selectedMarkets, platform, entity, sbpActive]);
+  }, [grossSales, transactions, selectedMarkets, platform, scenario, rates, commissionPct, unitPrice, isAppStore]);
 
   const totals = useMemo(() => {
     const t = { gross: 0, tax: 0, commission: 0, wht: 0, net: 0 };
@@ -221,12 +192,12 @@ export default function Home() {
   }, [results]);
 
   const track = useUsage("app_proceeds",
-    [entity, platform, bizModel, unitPrice, transactions, selectedMarkets, sbpManual],
+    [scenario, platform, rates, unitPrice, transactions, selectedMarkets, commissionPct],
     selectedMarkets.length > 0 && unitPrice > 0 && Number.isFinite(totals.net));
   const margin = totals.gross > 0 ? (totals.net / totals.gross) * 100 : 0;
 
   const waterfallItems = totals.gross > 0 ? [
-    { label: "Net Revenue", value: totals.net, pct: (totals.net / totals.gross) * 100, color: "#34d399", textColor: "#064e3b" },
+    { label: "Net Proceeds", value: totals.net, pct: (totals.net / totals.gross) * 100, color: "#34d399", textColor: "#064e3b" },
     { label: "Consumption Tax", value: totals.tax, pct: (totals.tax / totals.gross) * 100, color: "#f87171", textColor: "#450a0a" },
     { label: "Commission", value: totals.commission, pct: (totals.commission / totals.gross) * 100, color: "#fb923c", textColor: "#431407" },
     { label: "Withholding Tax", value: totals.wht, pct: (totals.wht / totals.gross) * 100, color: "#c084fc", textColor: "#3b0764" },
@@ -241,24 +212,15 @@ export default function Home() {
           <p className="text-sm sm:text-base text-zinc-400 max-w-3xl">Estimate what you keep after platform fees, consumption tax and withholding tax across markets.</p>
           <p className="text-xs text-zinc-400">Illustrative estimates only · No login required</p>
         </section>
-        <section className="grid lg:grid-cols-[420px_1fr] gap-4 sm:gap-6">
+        <section className="grid lg:grid-cols-[420px_minmax(0,1fr)] gap-4 sm:gap-6">
           {/* ═══ LEFT: FORM ═══ */}
-          <div className="bg-zinc-800/70 border border-zinc-700/50 rounded-2xl p-4 sm:p-5 space-y-4 sm:space-y-5 self-start lg:sticky lg:top-8">
+          <div className="bg-zinc-800/70 border border-zinc-700/50 rounded-2xl p-4 sm:p-5 space-y-4 sm:space-y-5 self-start">
             <h2 className="text-xs font-semibold text-zinc-400 uppercase tracking-widest">Configuration</h2>
-
-            {/* Entity */}
-            <div className="space-y-1.5">
-              <label className="text-sm text-zinc-300">Developer Entity</label>
-              <select value={entity} onChange={(e) => setEntity(e.target.value as Entity)} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500/50">
-                <option value="hk">Hong Kong (HK)</option>
-                <option value="non-hk">Non-Hong Kong</option>
-              </select>
-            </div>
 
             {/* Platform */}
             <div className="space-y-1.5">
               <label className="text-sm text-zinc-300">Platform</label>
-              <select value={platform} onChange={(e) => { setPlatform(e.target.value as Platform); track("platform_change", { selected_platform: e.target.value }); }} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500/50">
+              <select aria-label="Platform" value={platform} onChange={(e) => { setPlatform(e.target.value as Platform); track("platform_change", { selected_platform: e.target.value }); }} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500/50">
                 <option value="apple">Apple App Store</option>
                 <option value="google">Google Play</option>
                 <option value="stripe">Stripe (Web)</option>
@@ -266,25 +228,15 @@ export default function Home() {
               </select>
             </div>
 
-            {/* Business Model */}
-            <div className="space-y-1.5">
-              <label className="text-sm text-zinc-300">Business Model</label>
-              <select value={bizModel} onChange={(e) => setBizModel(e.target.value as BizModel)} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-500/50">
-                <option value="onetime">One-time Purchase</option>
-                <option value="monthly">Subscription — Monthly</option>
-                <option value="yearly">Subscription — Yearly</option>
-              </select>
-            </div>
-
             {/* Unit Price + Transactions */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <label className="text-sm text-zinc-300">Unit Price ($)</label>
-                <input type="number" min={0} step="0.01" value={unitPrice} onChange={(e) => setUnitPrice(Math.max(0, Number(e.target.value)))} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-500/50" />
+                <input type="number" min={0} step="0.01" aria-label="Unit Price" value={unitPrice} onChange={(e) => setUnitPrice(Math.max(0, Number(e.target.value)))} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-500/50" />
               </div>
               <div className="space-y-1.5">
                 <label className="text-sm text-zinc-300">Transactions</label>
-                <input type="number" min={1} value={transactions} onChange={(e) => setTransactions(Math.max(1, Number(e.target.value)))} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-500/50" />
+                <input type="number" min={1} aria-label="Transactions" value={transactions} onChange={(e) => setTransactions(Math.max(1, Math.floor(Number(e.target.value))))} className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-500/50" />
               </div>
             </div>
             <div className="text-xs text-zinc-500">
@@ -322,14 +274,14 @@ export default function Home() {
                   </div>
                   {POPULAR_MARKETS.map((m) => {
                     const checked = selectedMarkets.includes(m.code);
-                    const rate = (CONSUMPTION_TAX_RATES[m.code] ?? 0) / 100;
+                    const rate = rates[m.code] ?? EXAMPLE_DEDUCTION_BPS[m.code] / 100;
                     return (
                       <button key={m.code} onClick={() => { toggleMarket(m.code); track("market_change", { market_code: m.code, market_action: checked ? "remove" : "add" }); }} className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-zinc-800 transition-colors ${checked ? "text-teal-400" : "text-zinc-300"}`}>
                         <span className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${checked ? "bg-teal-500 border-teal-500" : "border-zinc-600"}`}>
                           {checked && <IconCheck />}
                         </span>
                         <span className="text-left flex-1">{m.name}</span>
-                        <span className="text-zinc-500 text-xs tabular-nums">{rate > 0 ? `${rate.toFixed(2)}%` : "0%"}</span>
+                        <span className="text-zinc-500 text-xs tabular-nums">{!isAppStore ? "" : rate > 0 ? `${rate.toFixed(2)}%` : "0%"}</span>
                       </button>
                     );
                   })}
@@ -337,38 +289,38 @@ export default function Home() {
               )}
             </div>
 
-            {/* SBP Toggle */}
-            {isAppStore && (
-              <div className={`rounded-lg border px-4 py-3 transition-colors ${sbpDisabled ? "bg-red-500/5 border-red-500/30" : "bg-zinc-900/60 border-zinc-700/40"}`}>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-zinc-300">Small Business Program</p>
-                    <p className="text-xs text-zinc-500 mt-0.5">
-                      {sbpActive ? "15% commission" : "Standard 30%"}
-                    </p>
-                  </div>
-                  <button
-                    aria-label="Toggle modeled reduced commission"
-                    aria-pressed={sbpActive}
-                    disabled={sbpDisabled}
-                    onClick={() => setSbpManual(sbpManual === null ? false : !sbpManual)}
-                    className={`relative w-11 h-6 rounded-full transition-colors duration-200 ${sbpDisabled ? "bg-zinc-700 cursor-not-allowed opacity-50" : sbpActive ? "bg-teal-500" : "bg-zinc-600"}`}
-                  >
-                    <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200 ${sbpActive ? "translate-x-5" : "translate-x-0"}`} />
-                  </button>
-                </div>
-                {sbpDisabled && (
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-red-400">
-                    <IconAlertTriangle />
-                    Planning shortcut: annualized gross sales exceed $1M. This is not an eligibility decision.
-                  </div>
-                )}
-              </div>
-            )}
+            {isAppStore ? <div className="space-y-4 text-sm">
+              <label className="block">Commission scenario
+                <select className="block mt-2 w-full rounded-lg bg-zinc-900 border border-zinc-700 p-2" value={commissionPct} onChange={e=>setCommission(Number(e.target.value))}>
+                  <option value={15}>15% of sales after tax</option><option value={30}>30% of sales after tax</option>
+                </select>
+              </label>
+              <p className="text-xs text-zinc-300">Choose the rate in your agreement. Run different rate periods separately. We do not infer eligibility from gross sales.</p>
+              {platform === "google" && selectedMarkets.includes("BRA") && <label className="block">Brazil · Google Play withholding
+                <select className="block w-full mt-2 rounded-lg bg-zinc-900 border border-zinc-700 p-2" value={scenario} onChange={e=>setScenario(e.target.value as Scenario)}>
+                  <option value="standard">Non-BRL payout · 25% default</option>
+                  <option value="extra">Non-BRL · listed jurisdiction · 35%</option>
+                  <option value="brl">BRL payout · exclude this WHT</option>
+                </select>
+                <Link className="block mt-2 text-xs text-teal-300 underline" href="/blog/google-play-brazil-wht-deep-dive">Check the additional 10% and see an example</Link>
+              </label>}
+              <details className="rounded-xl border border-zinc-600 p-3" open={selectedMarkets.length === 1}>
+                <summary className="cursor-pointer text-teal-300">Edit tax deductions by market</summary>
+                <p className="text-xs text-zinc-300 my-2">Example shares of gross sales only. Replace with tax deducted ÷ customer payments × 100 from your statement.</p>
+                <div className="max-h-48 overflow-auto space-y-2">{selectedMarkets.map(code=>
+                  <label key={code} className="flex items-center justify-between gap-2">{COUNTRY_NAMES[code] ?? code} (%)
+                    <input type="number" min="0" max="100" step="0.01" className="w-24 rounded bg-zinc-900 border border-zinc-600 p-2" value={rates[code] ?? EXAMPLE_DEDUCTION_BPS[code]/100}
+                      onChange={e=>setRates({...rates,[code]:Math.min(100,Math.max(0,Number(e.target.value)))})}/>
+                  </label>)}</div>
+                <button className="text-xs underline mt-2" onClick={()=>setRates({})}>Reset all market examples</button>
+              </details>
+              <p className="text-xs leading-relaxed text-zinc-300">Market rates are illustrative. Only Google Play Brazil withholding is modeled. Zero elsewhere means excluded.</p>
+            </div> : <p className="text-sm text-zinc-300">US domestic {platform === "stripe" ? "Stripe cards · 2.9% + $0.30" : "PayPal Checkout · 3.49% + $0.49"} per successful payment across all selected markets. Tax, FX and international charges excluded.</p>}
+            <Link className="block text-sm text-teal-300 underline" href="/methodology">How these estimates work →</Link>
           </div>
 
           {/* ═══ RIGHT: DASHBOARD ═══ */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* KPI Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
               {[
@@ -377,7 +329,7 @@ export default function Home() {
                 { label: "Consumption Tax", value: totals.tax, color: "text-red-400", prefix: "−" },
                 { label: "Commission", value: totals.commission, color: "text-orange-400", prefix: "−" },
                 { label: "WHT", value: totals.wht, color: "text-purple-400", prefix: "−" },
-                { label: "Net Revenue", value: totals.net, color: "text-emerald-400" },
+                { label: "Net Proceeds", value: totals.net, color: "text-emerald-400" },
               ].map((kpi) => (
                 <div key={kpi.label} className="bg-zinc-800/70 border border-zinc-700/50 rounded-xl p-3 sm:p-4 min-w-0">
                   <p className="text-[11px] sm:text-xs text-zinc-400 mb-1 truncate">{kpi.label}</p>
@@ -386,8 +338,8 @@ export default function Home() {
                       ? kpi.value.toLocaleString()
                       : `${kpi.prefix ?? ""}$${fmt(kpi.value)}`}
                   </p>
-                  {kpi.label === "Net Revenue" && (
-                    <p className="text-[10px] sm:text-xs text-zinc-500 mt-0.5">Margin {margin.toFixed(1)}%</p>
+                  {kpi.label === "Net Proceeds" && (
+                    <p className="text-[10px] sm:text-xs text-zinc-500 mt-0.5">Retention {margin.toFixed(1)}%</p>
                   )}
                   {kpi.label === "Transactions" && (
                     <p className="text-[10px] sm:text-xs text-zinc-500 mt-0.5 truncate">Avg ${transactions > 0 ? fmt(grossSales / transactions) : "0.00"}/tx</p>
@@ -406,7 +358,7 @@ export default function Home() {
                   Total Leakage <span className="text-red-400 font-medium">{(100 - margin).toFixed(1)}%</span>
                 </div>
               </div>
-              <WaterfallChart items={waterfallItems} />
+              {totals.net < 0 ? <p>Modeled deductions exceed sales. Check fixed fees and tax assumptions.</p> : totals.gross > 0 ? <WaterfallChart items={waterfallItems} /> : <p>Select a market and enter a positive price.</p>}
             </div>
 
             {/* Country Detail Table */}
@@ -464,7 +416,7 @@ export default function Home() {
         {/* ═══ LATEST BLOG POSTS ═══ */}
         <section className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg sm:text-xl font-bold text-zinc-100">Latest Guides</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-zinc-100">Featured Guides</h2>
             <Link href="/blog" className="text-sm text-teal-400 hover:text-teal-300 transition-colors shrink-0">View all →</Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -492,12 +444,12 @@ export default function Home() {
           <h2 className="text-xl sm:text-2xl font-bold text-zinc-100">How to interpret your revenue estimate</h2>
           <p>Gross sales are what customers pay before deductions. Proceeds are the amount left after the modeled consumption tax, commission or processing fee, and withholding tax. Neither is necessarily cash deposited in your bank account: refunds, reserves, exchange rates and payout timing can create further differences.</p>
           <h3 className="text-lg font-semibold text-zinc-100">A worked example</h3>
-          <p>Suppose customers pay $1,000 and the modeled tax deduction is $100. A 15% commission on the $900 remaining is $135, leaving $765 before withholding. If a hypothetical 3% withholding applies to that amount, the modeled proceeds are $742.05. That is 74.2% of customer spending. These are illustrative assumptions, not rates for a specific country.</p>
+          <p>For $100 in customer payments, a $10 tax deduction leaves $90. A 15% commission costs $13.50. With no withholding in this example, estimated proceeds are $76.50.</p>
           <h3 className="text-lg font-semibold text-zinc-100">What this simulator can and cannot tell you</h3>
           <ul className="list-disc pl-5 space-y-2">
             <li>Selected markets receive equal shares of total sales. Run markets individually if your actual distribution is uneven.</li>
             <li>Platform fee and country tax inputs are simplified reference assumptions, not verified live rates. Tax-inclusive price treatment, developer location, contracts and eligibility may differ.</li>
-            <li>The reduced commission toggle uses an annualized gross-sales threshold as a planning shortcut, not an eligibility determination. See <a className="underline text-teal-300" href="https://developer.apple.com/app-store/small-business-program/">Apple’s program terms</a> and <a className="underline text-teal-300" href="https://support.google.com/googleplay/android-developer/answer/112622">Google Play’s service fee guidance</a>.</li>
+            <li>Commission scenarios do not predict program eligibility. See <a className="underline text-teal-300" href="https://developer.apple.com/app-store/small-business-program/">Apple’s program terms</a> and <a className="underline text-teal-300" href="https://support.google.com/googleplay/android-developer/answer/112622">Google Play’s service fee guidance</a>.</li>
             <li>Use actual financial reports and processor quotes before forecasting a business decision. This model excludes refunds, chargebacks, currency conversion and reserves.</li>
           </ul>
           <h3 className="text-lg font-semibold text-zinc-100">Where to go next</h3>
@@ -506,18 +458,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-800 px-4 sm:px-6 py-6 text-center text-sm text-zinc-500">
-        <p className="text-xs sm:text-sm">&copy; 2026 Global App &amp; SaaS Revenue Simulator. All rights reserved.</p>
-        <p className="text-[11px] sm:text-xs text-zinc-600 mt-1 px-2">
-          Estimates only — not tax, legal, or financial advice. See <Link href="/disclaimer" className="underline hover:text-zinc-400">Disclaimer</Link>.
-        </p>
-        <div className="mt-3 flex justify-center gap-3 sm:gap-4 flex-wrap text-xs sm:text-sm">
-          <Link href="/blog" className="hover:text-zinc-300 transition-colors">Blog</Link>
-          <Link href="/privacy" className="hover:text-zinc-300 transition-colors">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-zinc-300 transition-colors">Terms of Service</Link>
-          <Link href="/disclaimer" className="hover:text-zinc-300 transition-colors">Disclaimer</Link>
-        </div>
-      </footer>
+
     </div>
   );
 }

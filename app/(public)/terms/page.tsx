@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export const metadata = {
   alternates: { canonical: "/terms" },
-  title: "Terms of Service — Global App & SaaS Revenue Simulator",
-  description: "Terms of service for the Global App & SaaS Revenue Simulator.",
+  title: "Terms of Service — TrueProceeds",
+  description: "Terms of service for TrueProceeds.",
 };
 
 export default function TermsPage() {
@@ -15,16 +15,16 @@ export default function TermsPage() {
         <article className="mt-6 space-y-5 sm:space-y-6 text-sm sm:text-base text-zinc-300 leading-relaxed">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-zinc-100">Terms of Service</h1>
-            <p className="text-xs sm:text-sm text-zinc-500 mt-2">Last updated: August 8, 2026</p>
+            <p className="text-xs sm:text-sm text-zinc-500 mt-2">Last updated: December 23, 2026</p>
           </div>
 
           <p>
-            These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the Global App &amp; SaaS Revenue Simulator (&ldquo;the Service&rdquo;). By using the Service, you agree to be bound by these Terms. If you do not agree, please do not use the Service.
+            These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of TrueProceeds (&ldquo;the Service&rdquo;). By using the Service, you agree to be bound by these Terms. If you do not agree, please do not use the Service.
           </p>
 
           <h2 className="text-lg sm:text-xl font-semibold text-zinc-100 pt-4">1. Purpose of the Service</h2>
           <p>
-            The Service is a free, browser-based calculator that models the revenue waterfall for digital goods sold through Apple App Store, Google Play, Stripe, and PayPal across multiple international markets. It is intended solely as an informational and planning aid for software developers, indie publishers, and business operators evaluating platform economics.
+            The Service is a collection of free browser-based tools and guides for estimating app proceeds, payment processing fees and advertising revenue. It is intended solely as an informational and planning aid for software developers, indie publishers, and business operators evaluating platform economics.
           </p>
 
           <h2 className="text-lg sm:text-xl font-semibold text-zinc-100 pt-4">2. No Professional Advice</h2>
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
           <h2 className="text-lg sm:text-xl font-semibold text-zinc-100 pt-4">5. Intellectual Property</h2>
           <p>
-            The Service&apos;s interface design, source code, and editorial content (including the SEO article and country breakdown methodology) are the property of the site operator. Trademarks referenced in the interface — including &ldquo;App Store&rdquo;, &ldquo;Google Play&rdquo;, &ldquo;Stripe&rdquo;, and &ldquo;PayPal&rdquo; — remain the property of their respective owners. Reference to these platforms is nominative and does not imply endorsement or affiliation.
+            The Service&apos;s interface design, source code, and editorial content (including the guides and calculation methods) are the property of the site operator. Trademarks referenced in the interface — including &ldquo;App Store&rdquo;, &ldquo;Google Play&rdquo;, &ldquo;Stripe&rdquo;, and &ldquo;PayPal&rdquo; — remain the property of their respective owners. Reference to these platforms is nominative and does not imply endorsement or affiliation.
           </p>
 
           <h2 className="text-lg sm:text-xl font-semibold text-zinc-100 pt-4">6. Limitation of Liability</h2>
@@ -69,14 +69,7 @@ export default function TermsPage() {
         </article>
       </main>
 
-      <footer className="border-t border-zinc-800 px-4 sm:px-6 py-6 text-center text-sm text-zinc-500">
-        <p className="text-xs sm:text-sm">&copy; 2026 Global App &amp; SaaS Revenue Simulator. All rights reserved.</p>
-        <div className="mt-3 flex justify-center gap-3 sm:gap-4 flex-wrap text-xs sm:text-sm">
-          <Link href="/privacy" className="hover:text-zinc-300 transition-colors">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-zinc-300 transition-colors">Terms of Service</Link>
-          <Link href="/disclaimer" className="hover:text-zinc-300 transition-colors">Disclaimer</Link>
-        </div>
-      </footer>
+
     </div>
   );
 }

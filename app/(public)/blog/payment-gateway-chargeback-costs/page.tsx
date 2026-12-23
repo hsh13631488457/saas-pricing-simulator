@@ -37,7 +37,7 @@ export default function Page() {
         <header className="space-y-3">
           <p className="text-xs uppercase tracking-widest font-semibold text-teal-300">Payment economics · Risk management</p>
           <h1 className="text-2xl sm:text-4xl font-bold text-zinc-100">Payment gateway fees, chargebacks and the true cost of failed payments</h1>
-          <p className="text-zinc-400">December 11, 2026 · 6 min read</p>
+          <p className="text-zinc-400">December 23, 2026 · 6 min read</p>
         </header>
         <p>A payment provider quoting a lower successful-payment rate does not necessarily leave a business with more cash. The full picture includes which attempts cost money, which payments complete, what is refunded or disputed after capture, and which fees are recovered.</p>
         <h2 className="text-xl font-bold text-zinc-100">1. A payment attempt is not a successful payment</h2>
@@ -68,6 +68,10 @@ export default function Page() {
           </table>
         </div>
         <p>Scenario B has fewer chargebacks and lower deductions relative to captured sales, but also $20,000 less captured revenue. Modeled proceeds fall by $15,300. This illustrates why risk, conversion and costs must be evaluated together. Avoid treating blocked attempts as necessarily recoverable sales: many are fraudulent, invalid or repeat attempts. Risk controls may be necessary regardless of the modeled short-term proceeds.</p>
+        <aside className="p-5 border border-teal-800 rounded-xl bg-teal-950/40">
+          <h3 className="font-semibold text-white">How much acceptance could you afford to lose?</h3>
+          <p className="mt-2">The two dispute lines fall by $4,200 in total. At $20 less a 2.5% payment fee, an additional capture contributes $19.50 before disputes. Holding attempt costs and the $4,200 saving fixed, losing 215 captures costs $4,192.50. Losing 216 costs $4,212 and wipes out the saving. Scenario B loses 1,000. Recalculate this boundary if the disputed amounts or mix change.</p>
+        </aside>
         <h2 className="text-xl font-bold text-zinc-100">5. Build a total payment-cost model from actual data</h2>
         <div className="rounded-xl border border-zinc-700 p-4 bg-zinc-800/60 space-y-2">
           <p className="font-semibold text-zinc-100">Estimated retained proceeds</p>
@@ -77,11 +81,9 @@ export default function Page() {
         <p>For a simple side-by-side processing fee estimate, use our <Link href="/tools/payment-fee-calculator" className="text-teal-300 underline">payment fee calculator</Link>. It currently compares captured-payment pricing, not dispute exposure or per-attempt fees.</p>
         <h2 className="text-xl font-bold text-zinc-100">Official references</h2>
         <ul className="space-y-2 list-disc pl-5">{sources.map(source=><li key={source.href}><a href={source.href} className="text-teal-300 underline">{source.title}</a></li>)}</ul>
-        <p className="text-xs text-zinc-400">Reviewed December 11, 2026. Illustrative planning guidance, not contractual pricing, accounting or legal advice.</p>
+        <p className="text-xs text-zinc-400">Reviewed December 23, 2026. Illustrative planning guidance, not contractual pricing, accounting or legal advice.</p>
       </article>
     </main>
-    <footer className="border-t border-zinc-800 text-sm text-zinc-400 px-4 py-6 flex flex-wrap justify-center gap-4">
-      <Link href="/">Home</Link><Link href="/blog">Guides</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/disclaimer">Disclaimer</Link>
-    </footer>
+
   </div>;
 }

@@ -8,6 +8,8 @@ const navigation = [
   { href: "/tools/payment-fee-calculator", label: "Payment fees" },
   { href: "/tools/app-ad-revenue-calculator", label: "Ad revenue" },
   { href: "/blog", label: "Guides" },
+  { href: "/methodology", label: "Methods" },
+  { href: "/about", label: "About" },
 ];
 
 export default function SiteHeader() {
@@ -23,7 +25,7 @@ export default function SiteHeader() {
           </span>
           <span><span className="block font-semibold text-lg leading-tight tracking-tight">TrueProceeds</span><span className="block text-[11px] text-zinc-400">Business calculators</span></span>
         </Link>
-        <nav aria-label="Main navigation" className="grid grid-cols-2 sm:flex gap-1 pb-3 lg:pb-0 lg:self-stretch lg:items-stretch">
+        <nav aria-label="Main navigation" className="grid grid-cols-2 md:flex gap-1 pb-3 lg:pb-0 lg:self-stretch lg:items-stretch">
           {navigation.map(({ href, label }) => {
             const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
             return (

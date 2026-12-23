@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export const metadata = {
   alternates: { canonical: "/privacy" },
-  title: "Privacy Policy — Global App & SaaS Revenue Simulator",
-  description: "Privacy policy for the Global App & SaaS Revenue Simulator.",
+  title: "Privacy Policy — TrueProceeds",
+  description: "Privacy policy for the TrueProceeds.",
 };
 
 export default function PrivacyPage() {
@@ -15,10 +15,11 @@ export default function PrivacyPage() {
         <article className="mt-6 space-y-5 sm:space-y-6 text-sm sm:text-base text-zinc-300 leading-relaxed">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-zinc-100">Privacy Policy</h1>
-            <p className="text-xs sm:text-sm text-zinc-500 mt-2">Last updated: December 11, 2026</p>
+            <p className="text-xs sm:text-sm text-zinc-500 mt-2">Last updated: December 23, 2026</p>
           </div>
 
           <p>This policy covers the public TrueProceeds calculators and guides. They are available without registration. The site also hosts separate payment sandbox demonstrations intended for technical testing, not public calculator use.</p>
+          <p>Public feedback links open GitHub. Issues are visible to others and subject to GitHub’s privacy policy. Do not post personal or financial information.</p>
           <h2 className="text-xl font-semibold text-zinc-100">Calculator inputs</h2>
           <p>Numeric inputs and calculated results are processed in your browser. The public calculators do not intentionally send those values to our servers or Google Analytics. Do not enter personal or payment credentials into the public tools.</p>
           <h2 className="text-xl font-semibold text-zinc-100">Hosting and analytics</h2>
@@ -34,14 +35,7 @@ export default function PrivacyPage() {
         </article>
       </main>
 
-      <footer className="border-t border-zinc-800 px-4 sm:px-6 py-6 text-center text-sm text-zinc-500">
-        <p className="text-xs sm:text-sm">&copy; 2026 Global App &amp; SaaS Revenue Simulator. All rights reserved.</p>
-        <div className="mt-3 flex justify-center gap-3 sm:gap-4 flex-wrap text-xs sm:text-sm">
-          <Link href="/privacy" className="hover:text-zinc-300 transition-colors">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-zinc-300 transition-colors">Terms of Service</Link>
-          <Link href="/disclaimer" className="hover:text-zinc-300 transition-colors">Disclaimer</Link>
-        </div>
-      </footer>
+
     </div>
   );
 }

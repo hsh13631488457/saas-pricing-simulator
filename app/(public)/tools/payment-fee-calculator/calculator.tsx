@@ -33,7 +33,7 @@ export default function Calculator() {
     </div>
     <div className="space-y-2 rounded-lg border border-teal-500/20 bg-teal-500/5 p-3">
       <p className="text-xs font-semibold text-teal-300">US domestic pricing · USD</p>
-      <p className="text-xs text-zinc-400">Reference rates reviewed Dec 11, 2026. Select any two products or enter your negotiated pricing. Monthly fees start at zero for named presets; add applicable plan charges.</p>
+      <p className="text-xs text-zinc-400">Reference rates reviewed Dec 23, 2026. Select any two products or enter your negotiated pricing. Monthly fees start at zero for named presets; add applicable plan charges.</p>
     </div>
     <div className="grid sm:grid-cols-2 gap-4">
       {([[ "Channel A", a, setA], ["Channel B", b, setB]] as const).map(([name, quote, set]) => {

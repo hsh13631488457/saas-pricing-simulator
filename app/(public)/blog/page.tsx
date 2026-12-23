@@ -3,7 +3,7 @@ import ToolLinks from "../tool-links";
 
 export const metadata = {
   alternates: { canonical: "/blog" },
-  title: "Blog — Global App & SaaS Revenue Simulator",
+  title: "Guides | TrueProceeds",
   description: "In-depth guides on app store commissions, withholding tax, and payment platform economics for indie developers.",
 };
 
@@ -12,36 +12,36 @@ const POSTS = [
     slug: "payment-gateway-chargeback-costs",
     title: "Payment Gateway Fees, Chargebacks and the True Cost of Failed Payments",
     excerpt: "Understand per-attempt gateway costs, risk blocks, disputed principal and fees — and compare how changes in acceptance and chargebacks affect retained proceeds.",
-    date: "December 11, 2026",
+    date: "December 23, 2026",
     readTime: "6 min read",
   },
   {
     slug: "apple-small-business-program-guide",
-    title: "Apple App Store 30% vs 15%: The Complete Small Business Program Guide",
+    title: "Apple App Store 30% vs 15%: Small Business Program Guide",
     excerpt: "How the proceeds threshold works, how to compare commission scenarios, and how to build a forecast from financial reports.",
-    date: "December 11, 2026",
+    date: "December 23, 2026",
     readTime: "3 min read",
   },
   {
     slug: "google-play-brazil-wht-deep-dive",
-    title: "Google Play Brazil's 35% Withholding Tax: A Deep Dive for Foreign Developers",
-    excerpt: "Why Brazil is the world's most expensive market for HK-based developers on Google Play, how the WHT stacks with ISS and platform commission, and what non-HK entity restructuring actually saves.",
-    date: "August 8, 2026",
-    readTime: "11 min read",
+    title: "Google Play Brazil withholding tax: when do 25% and 35% apply?",
+    excerpt: "Check the payout currency and seller jurisdiction before estimating Brazilian withholding. A $100 example shows why the base matters.",
+    date: "Dec 23, 2026",
+    readTime: "2 min read",
   },
   {
     slug: "stripe-vs-paypal-saas-independent",
-    title: "Stripe vs PayPal for SaaS: Which Payment Platform Actually Costs Less?",
-    excerpt: "A break-even analysis of 2.9% + $0.30 vs 3.49% + $0.49 across pricing tiers, plus the hidden fees — currency conversion, chargebacks, dispute rates — that separate the two platforms.",
-    date: "August 8, 2026",
-    readTime: "10 min read",
+    title: "Stripe vs PayPal fees for SaaS: what changes with order size?",
+    excerpt: "Compare US domestic card and wallet quotes at the same volume, then work out how many additional payments would cover a higher fee.",
+    date: "Dec 23, 2026",
+    readTime: "2 min read",
   },
   {
     slug: "stripe-paypal-integration-guide",
-    title: "How to Integrate Stripe & PayPal in a Next.js SaaS: Complete Developer Guide",
-    excerpt: "Step-by-step guide to integrating Stripe and PayPal payments in a Next.js 14 App Router SaaS — Payment Intents, PayPal Orders API, webhooks, environment variables, and production pitfalls.",
-    date: "August 8, 2026",
-    readTime: "13 min read",
+    title: "Stripe and PayPal in Next.js: verify payment before fulfillment",
+    excerpt: "A one-time checkout walkthrough for a $20 order, including retries, duplicate notifications and a browser that closes after payment.",
+    date: "Dec 23, 2026",
+    readTime: "2 min read",
   },
 ];
 
@@ -52,7 +52,7 @@ export default function BlogIndexPage() {
         <Link href="/" className="text-sm text-teal-400 hover:text-teal-300 transition-colors">← Back to Simulator</Link>
 
         <div className="mt-6 mb-8 sm:mb-10">
-          <h1 className="text-3xl sm:text-4xl font-bold text-zinc-100">Blog</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-zinc-100">Guides</h1>
           <p className="mt-3 text-sm sm:text-base text-zinc-400">
             Deep-dive guides on platform economics, cross-border taxation, and payment infrastructure for independent software developers and SaaS founders.
           </p>
@@ -81,18 +81,7 @@ export default function BlogIndexPage() {
         <div className="mt-10"><ToolLinks /></div>
       </main>
 
-      <footer className="border-t border-zinc-800 px-4 sm:px-6 py-6 text-center text-sm text-zinc-500">
-        <p className="text-xs sm:text-sm">&copy; 2026 Global App &amp; SaaS Revenue Simulator. All rights reserved.</p>
-        <p className="text-[11px] sm:text-xs text-zinc-600 mt-1 px-2">
-          Estimates only — not tax, legal, or financial advice. See <Link href="/disclaimer" className="underline hover:text-zinc-400">Disclaimer</Link>.
-        </p>
-        <div className="mt-3 flex justify-center gap-3 sm:gap-4 flex-wrap text-xs sm:text-sm">
-          <Link href="/blog" className="hover:text-zinc-300 transition-colors">Blog</Link>
-          <Link href="/privacy" className="hover:text-zinc-300 transition-colors">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-zinc-300 transition-colors">Terms of Service</Link>
-          <Link href="/disclaimer" className="hover:text-zinc-300 transition-colors">Disclaimer</Link>
-        </div>
-      </footer>
+
     </div>
   );
 }

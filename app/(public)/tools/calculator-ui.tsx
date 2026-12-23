@@ -30,13 +30,11 @@ export function ToolPage({ title, intro, children, article }: { title: string; i
       <div className="space-y-2"><p className="text-xs tracking-widest font-semibold text-teal-300 uppercase">Free business calculator</p>
         <h1 className="text-2xl sm:text-3xl font-bold">{title}</h1>
         <p className="text-sm sm:text-base text-zinc-400 max-w-3xl leading-relaxed">{intro}</p>
-        <p className="text-xs text-zinc-400">No login · Inputs stay in your browser · Illustrative estimates only</p>
+        <p className="text-xs text-zinc-400">No login · Numeric inputs stay in your browser · Illustrative estimates only</p>
       </div>
       {children}
-      <article className="max-w-4xl mx-auto space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">{article}</article>
+      <article className="max-w-4xl mx-auto space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">{article}<p><Link className="text-teal-300 underline" href="/methodology">Calculation methods and sources →</Link></p></article>
     </main>
-    <footer className="border-t border-zinc-800 text-sm text-zinc-400 px-4 py-6 flex flex-wrap justify-center gap-4">
-      <Link href="/">Home</Link><Link href="/blog">Guides</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/disclaimer">Disclaimer</Link>
-    </footer>
+
   </div>;
 }
