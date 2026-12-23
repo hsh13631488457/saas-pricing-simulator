@@ -321,7 +321,7 @@ export default function Home() {
             <Link href="/blog" className="text-sm text-teal-800 hover:text-teal-800 transition-colors shrink-0">View all →</Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {BLOG_POSTS.map((post) => (
+            {BLOG_POSTS.filter(p=>["google-play-payout-reconciliation","airwallex-payment-gateway-fees","google-play-brazil-wht-deep-dive","payment-success-rate-vs-fees"].includes(p.slug)).map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
@@ -354,6 +354,7 @@ export default function Home() {
             <li>Use actual financial reports and processor quotes before forecasting a business decision. This model excludes refunds, chargebacks, currency conversion and reserves.</li>
           </ul>
           <h3 className="text-lg font-semibold text-slate-900">Where to go next</h3>
+          <p>Matching a bank transfer? <Link href="/blog/google-play-payout-reconciliation">Reconcile a Google Play payout</Link> using charges, refunds and fee credits.</p>
           <p>If you sell through a website, use the <Link className="underline text-teal-800" href="/tools/payment-fee-calculator">payment fee calculator</Link> with your own fee quotes. If your app is ad-supported, the <Link className="underline text-teal-800" href="/tools/app-ad-revenue-calculator">advertising revenue calculator</Link> estimates income using impressions and eCPM.</p>
         </article>
       </main>

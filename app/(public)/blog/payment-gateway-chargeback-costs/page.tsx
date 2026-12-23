@@ -79,6 +79,7 @@ export default function Page() {
         </div>
         <p>Use disjoint refund, resolution and chargeback amounts to avoid subtracting the same principal twice. Do not add the value of all failed attempts as an expense when no corresponding revenue was recognized. Model potential lost legitimate sales separately, after accounting for retries and alternate payment methods.</p>
         <p>For a simple side-by-side processing fee estimate, use our <Link href="/tools/payment-fee-calculator" className="text-teal-800 underline">payment fee calculator</Link>. It currently compares captured-payment pricing, not dispute exposure or per-attempt fees.</p>
+        <p>Investigate one item at a time with the <Link href="/blog/airwallex-payment-gateway-fees">gateway invoice walkthrough</Link>, <Link href="/blog/chargeback-cost-per-case">dispute recovery example</Link> and <Link href="/blog/payment-success-rate-vs-fees">capture rate comparison</Link>.</p>
         <h2 className="text-xl font-bold text-slate-900">Official references</h2>
         <ul className="space-y-2 list-disc pl-5">{sources.map(source=><li key={source.href}><a href={source.href} className="text-teal-800 underline">{source.title}</a></li>)}</ul>
         <p className="text-xs text-slate-600">Reviewed December 23, 2026. Illustrative planning guidance, not contractual pricing, accounting or legal advice.</p>

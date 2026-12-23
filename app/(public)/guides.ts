@@ -1,5 +1,40 @@
 export const POSTS = [
   {
+    "slug": "google-play-payout-reconciliation",
+    "title": "Why is my Google Play payout lower than sales?",
+    "excerpt": "Reconcile 100 orders with five refunds and a fee credit. See which report lines explain the gap before investigating a missing payout.",
+    "date": "Dec 23, 2026",
+    "readTime": "2 min read"
+  },
+  {
+    "slug": "airwallex-payment-gateway-fees",
+    "title": "Airwallex gateway fees: do failed payments cost money?",
+    "excerpt": "Match a gateway invoice to payment attempts, including retries and risk blocks. Learn what to check when the invoice has more rows than your order report.",
+    "date": "Dec 23, 2026",
+    "readTime": "2 min read"
+  },
+  {
+    "slug": "effective-payment-processing-rate",
+    "title": "How a 2.9% processing quote becomes a 5.9% fee",
+    "excerpt": "Use an average ticket of $10 to isolate the fixed charge, then find the payment size at which the combined rate drops below 5%.",
+    "date": "Dec 23, 2026",
+    "readTime": "2 min read"
+  },
+  {
+    "slug": "chargeback-cost-per-case",
+    "title": "How much does a chargeback cost after recoveries?",
+    "excerpt": "Separate the initial balance debit from the final loss. Follow 20 disputed payments through settlement and calculate the cost of contesting a case.",
+    "date": "Dec 23, 2026",
+    "readTime": "2 min read"
+  },
+  {
+    "slug": "payment-success-rate-vs-fees",
+    "title": "When is a higher payment success rate worth the fees?",
+    "excerpt": "Compare two processor quotes on 10,000 attempts. Calculate the exact number of additional captures required to justify a higher percentage fee.",
+    "date": "Dec 23, 2026",
+    "readTime": "2 min read"
+  },
+  {
     slug: "payment-gateway-chargeback-costs",
     title: "Payment Gateway Fees, Chargebacks and the True Cost of Failed Payments",
     excerpt: "Understand per-attempt gateway costs, risk blocks, disputed principal and fees — and compare how changes in acceptance and chargebacks affect retained proceeds.",

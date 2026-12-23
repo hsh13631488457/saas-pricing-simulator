@@ -28,6 +28,8 @@ export default function Page() {
     <h2 className="text-xl font-bold text-slate-900">Frequently asked questions</h2>
     <h3 className="font-semibold">Why can the effective fee exceed the quoted percentage?</h3><p>Fixed charges and monthly fees are additional deductions. A $0.30 fixed fee is 6% of a $5 payment, but only 0.6% of a $50 payment, before any percentage fee.</p>
     <h3 className="font-semibold">Does this include VAT, refunds or chargebacks?</h3><p>No. It only models the fee quote entered, assuming every listed payment succeeds. Use actual processor statements for accounting and separate estimates for refunds, taxes, and other adjustments. For per-attempt gateway fees, failed payments and disputes, read our <Link href="/blog/payment-gateway-chargeback-costs" className="text-teal-800 underline">full payment-cost guide</Link>.</p>
+    <h2>Check your quote against a statement</h2>
+    <p>For small payments, <Link href="/blog/effective-payment-processing-rate">calculate the effective rate</Link>. If more attempts than captures appear on your invoice, <Link href="/blog/airwallex-payment-gateway-fees">check gateway charges</Link>. Compare <Link href="/blog/payment-success-rate-vs-fees">capture rates</Link> and <Link href="/blog/chargeback-cost-per-case">losses after dispute recoveries</Link> before moving traffic.</p>
     <p>For mobile app sales and store commissions, use the <Link href="/" className="underline text-teal-800">app proceeds simulator</Link>.</p>
   </>}><Calculator /></ToolPage>;
 }
