@@ -1,3 +1,4 @@
+import "./public.css";
 import Link from "next/link";
 import type { Metadata, Viewport } from "next";
 import AnalyticsPreferences from "./analytics-preferences";
@@ -15,7 +16,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0f172a",
+  themeColor: "#f4f8f8",
 };
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -24,14 +25,14 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <head>
         <meta name="google-adsense-account" content="ca-pub-5204624113781742" />
       </head>
-      <body className="antialiased bg-slate-900">
+      <body className="tp antialiased">
         <SiteHeader />
         {children}
-        <footer className="border-t border-slate-700 px-5 py-8 text-sm text-zinc-400">
+        <footer className="border-t border-slate-200 px-5 py-8 text-sm text-slate-600">
           <div className="max-w-7xl mx-auto flex flex-wrap justify-between gap-5">
-            <div><b className="text-zinc-200">© 2026 TrueProceeds</b><p className="mt-1 text-xs">Planning estimates only. No tax, legal or financial advice.</p></div>
+            <div><b className="text-slate-800">© 2026 TrueProceeds</b><p className="mt-1 text-xs">Planning estimates only. No tax, legal or financial advice.</p></div>
             <nav aria-label="Footer" className="flex items-center flex-wrap gap-4">
-              {Object.entries({"/":"Calculators","/blog":"Guides","/methodology":"Methodology","/about":"About","/contact":"Contact","/privacy":"Privacy","/terms":"Terms","/disclaimer":"Disclaimer"}).map(([href,label])=><Link className="hover:text-teal-300" key={href} href={href}>{label}</Link>)}
+              {Object.entries({"/":"Calculators","/blog":"Guides","/methodology":"Methodology","/about":"About","/contact":"Contact","/privacy":"Privacy","/terms":"Terms","/disclaimer":"Disclaimer"}).map(([href,label])=><Link className="hover:text-teal-800" key={href} href={href}>{label}</Link>)}
             </nav>
           </div>
         </footer>

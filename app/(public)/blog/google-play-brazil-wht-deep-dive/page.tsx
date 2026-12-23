@@ -22,6 +22,6 @@ export default function Page(){
     <p>In <Link href="/">App proceeds</Link>, choose Google Play, clear the markets and select only Brazil. Set the price to 10, transactions to 10 and commission to 15%. Edit the tax deduction to 10%. Change only the withholding selector to isolate the $10 difference.</p>
     <p>When comparing with a payout, match dates, transaction currency, exchange rates and refunds first. Keep a separate line for each adjustment. Ask a qualified adviser about your specific entity and any credits. These examples cannot determine your legal obligations.</p>
 
-    <p className="text-sm text-zinc-400">Examples use fictional transactions. <Link href="/methodology">Review assumptions</Link> or <Link href="/contact">report a correction</Link>.</p>
+    <p className="text-sm text-slate-600">Examples use fictional transactions. <Link href="/methodology">Review assumptions</Link> or <Link href="/contact">report a correction</Link>.</p>
   </Reading>;
 }

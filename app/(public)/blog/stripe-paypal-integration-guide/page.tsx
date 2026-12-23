@@ -23,6 +23,6 @@ export default function Page(){
     <ol><li>Close the browser during confirmation. The order should settle through a verified notification or later reconciliation.</li><li>Replay one notification twice. Expect one payment and one delivery.</li><li>Return a pending capture. Show pending until a later verified outcome.</li><li>Complete both providers for A17. Expect two payment records, one upgrade and a review task.</li></ol>
     <p>Keep sandbox and live credentials separate. This example excludes subscriptions, partial captures and refunds. Use the <Link href="/tools/payment-fee-calculator">fee calculator</Link> with successful payments, then reconcile duplicate charges separately.</p>
 
-    <p className="text-sm text-zinc-400">Examples use fictional transactions. <Link href="/methodology">Review assumptions</Link> or <Link href="/contact">report a correction</Link>.</p>
+    <p className="text-sm text-slate-600">Examples use fictional transactions. <Link href="/methodology">Review assumptions</Link> or <Link href="/contact">report a correction</Link>.</p>
   </Reading>;
 }

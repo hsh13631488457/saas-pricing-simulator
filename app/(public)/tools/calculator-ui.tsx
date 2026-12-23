@@ -8,32 +8,28 @@ export const money = (amount: number) => amount.toLocaleString("en-US", { style:
 export function NumberField({ label, value, onChange, max = 100000000, step = 1 }: {
   label: string; value: number; onChange: (value: number) => void; max?: number; step?: number;
 }) {
-  return <label className="block space-y-2 text-sm text-zinc-300">
+  return <label className="block space-y-2 text-sm text-slate-700">
     <span>{label}</span>
     <input type="number" min={0} max={max} step={step} value={value}
       onChange={e => onChange(Math.min(max, Math.max(0, Number(e.target.value) || 0)))}
-      className="w-full rounded-lg border border-zinc-600 bg-slate-950 p-3 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-teal-400 tabular-nums" />
+      className="w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-400 tabular-nums" />
   </label>;
 }
 
 export function Result({ label, value, detail }: { label: string; value: string; detail?: string }) {
-  return <div className="rounded-xl border border-zinc-700 bg-slate-950/60 p-4">
-    <p className="text-sm text-zinc-400">{label}</p>
-    <p className="mt-2 text-xl sm:text-2xl font-semibold text-teal-300 break-words tabular-nums">{value}</p>
-    {detail && <p className="mt-2 text-xs text-zinc-400">{detail}</p>}
+  return <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <p className="text-sm text-slate-600">{label}</p>
+    <p className="mt-2 text-xl sm:text-2xl font-semibold text-teal-800 break-words tabular-nums">{value}</p>
+    {detail && <p className="mt-2 text-xs text-slate-600">{detail}</p>}
   </div>;
 }
 
 export function ToolPage({ title, intro, children, article }: { title: string; intro: string; children: ReactNode; article: ReactNode }) {
-  return <div className="min-h-screen bg-slate-900 text-zinc-100">
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-10">
-      <div className="space-y-2"><p className="text-xs tracking-widest font-semibold text-teal-300 uppercase">Free business calculator</p>
-        <h1 className="text-2xl sm:text-3xl font-bold">{title}</h1>
-        <p className="text-sm sm:text-base text-zinc-400 max-w-3xl leading-relaxed">{intro}</p>
-        <p className="text-xs text-zinc-400">No login · Numeric inputs stay in your browser · Illustrative estimates only</p>
-      </div>
+  return <div className="min-h-screen bg-transparent text-slate-900">
+      <main className="workspace space-y-8">
+      <header><h1>{title}</h1><p>{intro}</p></header>
       {children}
-      <article className="max-w-4xl mx-auto space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">{article}<p><Link className="text-teal-300 underline" href="/methodology">Calculation methods and sources →</Link></p></article>
+      <article className="max-w-4xl mx-auto space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">{article}<p><Link className="text-teal-800 underline" href="/methodology">Calculation methods and sources →</Link></p></article>
     </main>
 
   </div>;

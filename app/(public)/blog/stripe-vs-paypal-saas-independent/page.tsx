@@ -12,7 +12,7 @@ export default function Page(){
     <p>Take a US merchant selling in USD. We use <a href="https://stripe.com/pricing">Stripe domestic cards</a> at 2.9% + $0.30 and <a href="https://www.paypal.com/us/business/paypal-business-fees">PayPal Checkout</a> at 3.49% + $0.49. For a card-to-card comparison, <a href="https://www.paypal.com/us/business/accept-payments/checkout">PayPal Expanded Checkout cards</a> lists 2.89% + $0.29. Check availability and contracts before using any quote.</p>
     <h2>Hold monthly sales at $10,000</h2>
     <p>The percentage charge stays constant. The fixed fee grows with each successful payment. This table rounds only after summing the modeled charges.</p>
-    <div className="overflow-x-auto"><table className="w-full text-right text-sm whitespace-nowrap [&_th]:p-3 [&_td]:p-3 [&_tr]:border-b [&_tr]:border-slate-700">
+    <div className="overflow-x-auto"><table className="w-full text-right text-sm whitespace-nowrap [&_th]:p-3 [&_td]:p-3 [&_tr]:border-b [&_tr]:border-slate-200">
     <thead><tr><th>Price × payments</th><th>Stripe</th><th>PayPal Checkout</th><th>Expanded cards</th></tr></thead>
     <tbody>{[5,20,100].map(price=><tr key={price}><th>${price} × {10000/price}</th>{(["stripe","paypal-checkout","paypal-card"] as const).map(id=>{
       const q=selectPreset(id);
@@ -26,6 +26,6 @@ export default function Page(){
     <p>Enter your own ticket size and count in the <Link href="/tools/payment-fee-calculator">payment fee calculator</Link>. Repeat for each price tier and add monthly plan charges only once. Compare the totals against captured payments, excluding test orders.</p>
     <p>Subscription billing products, foreign cards, conversion and <Link href="/blog/payment-gateway-chargeback-costs">failed attempts and disputes</Link> can change the result. Run a separate reconciliation for each of those costs.</p>
 
-    <p className="text-sm text-zinc-400">Examples use fictional transactions. <Link href="/methodology">Review assumptions</Link> or <Link href="/contact">report a correction</Link>.</p>
+    <p className="text-sm text-slate-600">Examples use fictional transactions. <Link href="/methodology">Review assumptions</Link> or <Link href="/contact">report a correction</Link>.</p>
   </Reading>;
 }
